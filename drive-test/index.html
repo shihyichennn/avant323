@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>汽車筆試刷題</title>
-<meta name="claude:search" content="汽車駕照筆試的刷題與模擬考工具，收錄新版汽車筆試題庫 1090 題。逐題作答後立即以綠色與紅色標出對錯，每題都有解析按鈕，另有分類練習、背題模式、40 題計時模擬考、錯題本、收藏、關鍵字搜尋與重點觀念整理（國道與快速公路差別、內外側車道、速限、安全距離、酒駕罰則、標線標誌），作答紀錄會同步保存並可備份還原。介面像手機上的駕照考試 App，交通標誌藍為主色。">
+<meta name="claude:search" content="汽車駕照筆試的刷題與模擬考工具，收錄新版汽車筆試題庫 1090 題。逐題作答後立即以綠色與紅色標出對錯，每題都有解析按鈕，另有分類練習、背題模式、40 題計時模擬考、錯題本、收藏、關鍵字搜尋與重點觀念整理（國道與快速公路差別、內外側車道、速限、安全距離、酒駕罰則、標線標誌），作答紀錄會同步保存並可備份還原；重點觀念頁可用螢光筆、底線、粗體做標記。介面像手機上的駕照考試 App，交通標誌藍為主色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -149,6 +149,40 @@ th{background:var(--blue2);font-weight:700}
 :root[data-theme=dark] .toc a{color:#9cc0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .toc a{color:#9cc0ff}}
 mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .hide{display:none!important}
+svg.dia{display:block;width:100%;height:auto;margin:10px 0;border-radius:14px}
+.cmp td:first-child{white-space:nowrap;font-weight:700;padding-right:4px}
+.cap{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.ico{display:inline-flex;vertical-align:middle;margin-right:6px}
+.asked{background:var(--yelbg);border:2px solid var(--yel);border-radius:18px;padding:14px 14px 16px;margin:0 0 16px}
+.asked h2{margin:0 0 10px;font-size:18px}
+.askg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.askg a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px}
+.askg a b{font-size:15px;line-height:1.35}.askg a small{color:var(--mute);font-size:13px}
+.note.ask{border:2px solid var(--yel)}
+.badge{display:inline-block;background:var(--yel);color:#3b2a00;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:3px}
+.ladder{list-style:none;padding:0;margin:8px 0;counter-reset:st;display:grid;gap:8px}
+.ladder li{counter-increment:st;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.55}
+.ladder li::before{content:counter(st);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.ladder span{color:var(--ink)}
+/* 標記：螢光筆、底線、粗體（都不改變字寬，不會跑位） */
+.mk.h{background:color-mix(in srgb,var(--h) 72%,transparent);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root[data-theme=dark] .mk.h{background:color-mix(in srgb,var(--h) 40%,transparent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mk.h{background:color-mix(in srgb,var(--h) 40%,transparent)}}
+.mk.u{text-decoration:underline;text-decoration-color:var(--u);text-decoration-thickness:2.5px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.mk.b{text-shadow:.45px 0 0 currentColor,-.45px 0 0 currentColor;font-synthesis:none}
+body.nv #app{padding-bottom:150px}
+.mkbar{position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0002;padding:8px 0 max(8px,env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
+.mkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0}
+.mkl{font-size:13px;font-weight:700;color:var(--mute);width:48px;flex:none}
+.swb{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--c);padding:0;flex:none}
+.swb.u{background:var(--card);font:700 16px/1 inherit;color:var(--ink)}
+.swb.u::after{content:'';position:absolute;left:9px;right:9px;bottom:8px;height:4px;border-radius:2px;background:var(--c)}
+.swb:focus-visible,.mkb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mkb{height:40px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;padding:0 10px;flex:none}
+.mkhint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:4px 0 0}
+.mkhint span{flex:1}
+.mkbar.min .mkrow{display:none}
+.mkbar.min{padding-top:6px}
 .kbd{font-size:13px;color:var(--mute);margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -163,6 +197,11 @@ mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;bord
 <button class="btn" id="prev">← 上一題</button>
 <button class="btn mid" id="gridBtn">題號</button>
 <button class="btn pri" id="next">下一題 →</button>
+</div></div>
+<div class="mkbar hide" id="mkbar"><div class="wrap">
+<div class="mkrow"><span class="mkl">螢光筆</span><span class="mkrow" id="swH"></span><button class="mkb" id="mkB" type="button"><b>B</b> 粗體</button></div>
+<div class="mkrow"><span class="mkl">畫底線</span><span class="mkrow" id="swU"></span><button class="mkb" id="mkX" type="button">擦掉</button></div>
+<p class="mkhint"><span id="mkHint">先反白選取一段文字，再點顏色</span><button class="mkb" id="mkZ" type="button">↶ 復原</button><button class="mkb" id="mkMin" type="button">收起</button></p>
 </div></div>
 <dialog id="dlg"><div class="dh"><b id="dlgT"></b><button class="btn sm" id="dlgX">關閉</button></div><div id="dlgB"></div></dialog>
 
@@ -190,7 +229,7 @@ const CN={};CATS.forEach(c=>CN[c.c]=c);
 
 /* ---------- 重點觀念 ---------- */
 const NOTES=[
-{id:'hwy',t:'國道、高速公路、快速公路，到底差在哪？',re:/國道|高速公路|快速公路|高速或快速|高、快速|梅花|交流道|匝道|國道公路警察/,h:`
+{id:'hwy',t:'國道、高速公路、快速公路，到底差在哪？',q:'國道跟高速公路差在哪？',ask:1,re:/國道|高速公路|快速公路|高速或快速|高、快速|梅花|交流道|匝道|國道公路警察/,h:`
 <p><b>一句話：國道 = 高速公路；快速公路 = 省道等級的「快速道路」。</b>兩者都要遵守《高速公路及快速公路交通管制規則》，所以考題常寫「高速<u>或</u>快速公路」。</p>
 <div class="two">
 <div class="box"><h4>國道（高速公路）</h4><ul><li>例：國道 1 號中山高、國道 3 號（南北向）</li><li>編號標誌：<b>梅花形</b></li><li>主管：交通部<b>高速公路局</b></li><li>事故處理：<b>國道公路警察局</b></li></ul></div>
@@ -205,7 +244,7 @@ const NOTES=[
 <li>最高速限、匝道速限都「<b>依速限標誌</b>」，題目問固定數字通常是陷阱。</li>
 <li>不得超速競駛、不得低速併行；以閃燈或連按喇叭逼前車讓道罰 3,000～6,000 元。</li>
 <li>違規當場舉發：<b>罰鍰＋記點</b>。</li></ul>`},
-{id:'lane',t:'內側車道 vs 外側車道（最常搞混）',re:/內側|外側|內車道|外車道|超車道|中線車道|緊鄰/,h:`
+{id:'lane',t:'內側車道 vs 外側車道（最常搞混）',q:'內車道、外車道是哪邊？',ask:1,re:/內側|外側|內車道|外車道|超車道|中線車道|緊鄰/,h:`
 <p><b>內側 = 靠近道路中央（分隔島／雙黃線）那一邊，在台灣就是「左邊」；外側 = 靠路肩、人行道的「右邊」。</b></p>
 <div class="road" aria-label="同向三車道示意"><div class="med">中央分隔</div><div>內側車道<br>（最左）</div><div>中線車道</div><div>外側車道<br>（最右）</div><div class="sh">路肩</div></div>
 <h4>高速／快速公路</h4>
@@ -221,6 +260,75 @@ const NOTES=[
 <li>多車道<b>圓環</b>：外側車道要讓<b>內側</b>車道先行；進入圓環的車讓已在圓環內的車。</li>
 <li>二車道併一車道：讓直行車道先行；塞車時內外側<b>交互輪流（拉鍊式）</b>。</li>
 <li>救護車、消防車執行任務時：內外側車道都可走。</li></ul>`},
+{id:'fs',t:'快車道 vs 慢車道，長什麼樣子？',q:'快慢車道長什麼樣子？',ask:1,re:/快車道|慢車道|快慢車道/,h:`
+<p><b>快車道 = 靠道路中間、給汽車開的車道；慢車道 = 最靠路邊那條，主要給機車、腳踏車等「慢車」。</b>兩者中間用<b>白色實線（快慢車道分隔線）</b>或<b>分隔島</b>隔開。</p>
+<h4>樣子一：劃「快慢車道分隔線」（白實線）</h4>
+<svg class="dia" viewBox="0 0 360 210" role="img" aria-label="劃有快慢車道分隔線的道路俯視圖"><rect width="318" height="210" fill="#4a5260"/><rect x="318" width="42" height="210" fill="#cdbf9f"/><text x="339" y="82" fill="#4a3b1c" font-size="13" font-weight="700" text-anchor="middle">人</text><text x="339" y="98" fill="#4a3b1c" font-size="13" font-weight="700" text-anchor="middle">行</text><text x="339" y="114" fill="#4a3b1c" font-size="13" font-weight="700" text-anchor="middle">道</text><line x1="6" y1="0" x2="6" y2="210" stroke="#f5c400" stroke-width="3"/><line x1="12" y1="0" x2="12" y2="210" stroke="#f5c400" stroke-width="3"/><line x1="106" y1="0" x2="106" y2="210" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/><line x1="312" y1="0" x2="312" y2="210" stroke="#fff" stroke-width="3"/><line x1="206" y1="0" x2="206" y2="210" stroke="#fff" stroke-width="4"/><rect x="43" y="30" width="34" height="58" rx="8" fill="#3e63dd"/><rect x="48" y="40" width="24" height="12" rx="3" fill="#ffffffb0"/><rect x="48" y="72" width="24" height="8" rx="2" fill="#ffffff70"/><rect x="139" y="100" width="34" height="58" rx="8" fill="#12a594"/><rect x="144" y="110" width="24" height="12" rx="3" fill="#ffffffb0"/><rect x="144" y="142" width="24" height="8" rx="2" fill="#ffffff70"/><rect x="237" y="40" width="14" height="32" rx="6" fill="#f08c00"/><circle cx="244" cy="49" r="5" fill="#fff8"/><rect x="267" y="120" width="14" height="32" rx="6" fill="#8e4ec6"/><circle cx="274" cy="129" r="5" fill="#fff8"/><text x="60" y="198" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">快車道</text><text x="156" y="198" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">快車道</text><text x="259" y="198" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">慢車道</text><rect x="18.0" y="4" width="68" height="22" rx="11" fill="#f5c400"/><text x="52" y="19.5" fill="#3b2a00" font-size="12.5" font-weight="700" text-anchor="middle">道路中央</text><rect x="156.5" y="150" width="107" height="22" rx="11" fill="#fff"/><text x="210" y="165.5" fill="#1d2330" font-size="12.5" font-weight="700" text-anchor="middle">快慢車道分隔線</text></svg>
+<p class="cap">↑ 行車方向往上。白實線夾在「路面邊線」和車道線之間，就是快慢車道分隔線。</p>
+<h4>樣子二：設「分隔島」（實體的安全島）</h4>
+<svg class="dia" viewBox="0 0 360 210" role="img" aria-label="設有分隔島的道路俯視圖"><rect width="318" height="210" fill="#4a5260"/><rect x="318" width="42" height="210" fill="#cdbf9f"/><text x="339" y="82" fill="#4a3b1c" font-size="13" font-weight="700" text-anchor="middle">人</text><text x="339" y="98" fill="#4a3b1c" font-size="13" font-weight="700" text-anchor="middle">行</text><text x="339" y="114" fill="#4a3b1c" font-size="13" font-weight="700" text-anchor="middle">道</text><line x1="6" y1="0" x2="6" y2="210" stroke="#f5c400" stroke-width="3"/><line x1="12" y1="0" x2="12" y2="210" stroke="#f5c400" stroke-width="3"/><line x1="106" y1="0" x2="106" y2="210" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/><line x1="312" y1="0" x2="312" y2="210" stroke="#fff" stroke-width="3"/><rect x="198" y="0" width="24" height="210" fill="#5aa469"/><circle cx="210" cy="22" r="7" fill="#3f8a50"/><circle cx="210" cy="60" r="7" fill="#3f8a50"/><circle cx="210" cy="98" r="7" fill="#3f8a50"/><circle cx="210" cy="136" r="7" fill="#3f8a50"/><circle cx="210" cy="174" r="7" fill="#3f8a50"/><rect x="43" y="30" width="34" height="58" rx="8" fill="#3e63dd"/><rect x="48" y="40" width="24" height="12" rx="3" fill="#ffffffb0"/><rect x="48" y="72" width="24" height="8" rx="2" fill="#ffffff70"/><rect x="139" y="100" width="34" height="58" rx="8" fill="#12a594"/><rect x="144" y="110" width="24" height="12" rx="3" fill="#ffffffb0"/><rect x="144" y="142" width="24" height="8" rx="2" fill="#ffffff70"/><rect x="245" y="40" width="14" height="32" rx="6" fill="#f08c00"/><circle cx="252" cy="49" r="5" fill="#fff8"/><rect x="275" y="120" width="14" height="32" rx="6" fill="#8e4ec6"/><circle cx="282" cy="129" r="5" fill="#fff8"/><text x="60" y="198" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">快車道</text><text x="156" y="198" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">快車道</text><text x="267" y="198" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">慢車道</text><rect x="18.0" y="4" width="68" height="22" rx="11" fill="#f5c400"/><text x="52" y="19.5" fill="#3b2a00" font-size="12.5" font-weight="700" text-anchor="middle">道路中央</text><rect x="156.5" y="150" width="107" height="22" rx="11" fill="#fff"/><text x="210" y="165.5" fill="#1d2330" font-size="12.5" font-weight="700" text-anchor="middle">分隔島（實體）</text></svg>
+<div class="two"><div class="box y"><h4>劃分隔「線」的道路</h4><ul>
+<li>四輪以上汽車<b>不得行駛慢車道</b>。</li><li>例外只有：<b>起駛、準備轉彎、準備停車或臨時停車</b>。</li><li><b>超車</b>不是例外，不能借慢車道超車。</li></ul></div>
+<div class="box g"><h4>設分隔「島」的道路</h4><ul>
+<li>汽車<b>可以</b>行駛慢車道。</li><li>但<b>慢車道不得左轉、快車道不得右轉</b>（有標誌、標線、號誌另外指示時依指示）。</li></ul></div></div>
+<svg class="dia" viewBox="0 0 360 200" role="img" aria-label="設有分隔島時，快車道不能右轉、慢車道不能左轉"><defs><marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b9a66"/></marker><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e5484d"/></marker></defs><rect width="170" height="200" fill="#4a5260"/><rect x="190" width="170" height="200" fill="#4a5260"/><rect x="170" width="20" height="200" fill="#5aa469"/><text x="180" y="80" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">分</text><text x="180" y="95" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">隔</text><text x="180" y="110" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">島</text><path d="M85 178V108Q85 82 111 82H148" fill="none" stroke="#e5484d" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8" marker-end="url(#ar)"/><path d="M85 178V52" fill="none" stroke="#2b9a66" stroke-width="6" stroke-linecap="round" marker-end="url(#ag)"/><path d="M85 178V108Q85 82 59 82H24" fill="none" stroke="#2b9a66" stroke-width="6" stroke-linecap="round" marker-end="url(#ag)"/><circle cx="130" cy="82" r="13" fill="#e5484d"/><path d="M125 77l10 10M135 77l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M275 178V108Q275 82 249 82H212" fill="none" stroke="#e5484d" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8" marker-end="url(#ar)"/><path d="M275 178V52" fill="none" stroke="#2b9a66" stroke-width="6" stroke-linecap="round" marker-end="url(#ag)"/><path d="M275 178V108Q275 82 301 82H338" fill="none" stroke="#2b9a66" stroke-width="6" stroke-linecap="round" marker-end="url(#ag)"/><circle cx="230" cy="82" r="13" fill="#e5484d"/><path d="M225 77l10 10M235 77l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="85" y="28" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">快車道：不能右轉</text><text x="275" y="28" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">慢車道：不能左轉</text></svg>
+<h4>其他常考</h4>
+<ul><li>沒有速限標誌時，慢車道最高時速 <b>40</b>（一般道路 50）。</li>
+<li>右轉：距路口 <b>30 公尺前</b>打右方向燈，換入<b>外側車道、右轉車道或慢車道</b>。從快車道換進慢車道要打燈、看機車。</li>
+<li>在快車道依規定行駛，行人或慢車擅自闖入快車道而肇事 → 駕駛人刑責<b>減輕</b>。</li>
+<li>大型車在有分隔島的道路一樣：慢車道不得左轉、快車道不得右轉。</li></ul>`},
+{id:'oil',t:'機油 vs 燃油，差在哪？',q:'機油跟燃油差在哪？',ask:1,re:/機油|燃油|汽油|柴油|油箱|油量|加油|煞車油|五油/,h:`
+<p><b>一句話：燃油是「吃的」，燒掉產生動力，會越開越少；機油是「保養用的潤滑油」，在引擎裡循環，保護引擎。</b>兩個都叫「油」，但完全不是同一種東西，也不能互相代替。</p>
+<svg class="dia" viewBox="0 0 360 180" role="img" aria-label="汽車側面圖：機油在前方引擎、燃油在後方油箱"><path d="M22 118 L30 92 Q34 84 46 82 L104 78 L132 50 Q138 44 150 44 L232 44 Q244 44 252 52 L282 80 L326 88 Q340 92 342 104 L342 118 Z" fill="#8fb3ff"/><path d="M140 54h42v26h-58z" fill="#dce8ff"/><path d="M190 54h40q8 0 14 8l14 18h-68z" fill="#dce8ff"/><circle cx="92" cy="122" r="22" fill="#1d2330"/><circle cx="92" cy="122" r="9" fill="#b8c0cc"/><circle cx="282" cy="122" r="22" fill="#1d2330"/><circle cx="282" cy="122" r="9" fill="#b8c0cc"/><rect x="276" y="86" width="50" height="24" rx="4" fill="#5b6475"/><path d="M300 92q5 7 0 11q-5-4 0-11z" fill="#f5b800"/><rect x="112" y="108" width="62" height="16" rx="4" fill="#f08c00"/><circle cx="58" cy="96" r="6" fill="#f08c00" stroke="#fff" stroke-width="2"/><line x1="301" y1="86" x2="301" y2="30" stroke="currentColor" stroke-width="1.5"/><text x="352" y="18" fill="currentColor" font-size="13" font-weight="800" text-anchor="end">機油：在引擎裡</text><text x="352" y="34" fill="currentColor" font-size="12" text-anchor="end">（潤滑，不是燒掉的）</text><line x1="143" y1="124" x2="143" y2="160" stroke="currentColor" stroke-width="1.5"/><line x1="58" y1="102" x2="58" y2="160" stroke="currentColor" stroke-width="1.5"/><text x="8" y="174" fill="currentColor" font-size="13" font-weight="800">加油口 → 燃油（汽油）存在油箱，燒掉產生動力</text></svg>
+<div class="tw"><table class="cmp"><tr><th></th><th>燃油（汽油／柴油）</th><th>機油</th></tr>
+<tr><td>是什麼</td><td>燃料，在引擎裡<b>燒掉</b>產生動力</td><td>潤滑油，負責<b>潤滑、冷卻、清潔、密封</b>引擎</td></tr>
+<tr><td>放在哪</td><td>車尾的<b>油箱</b>，從車身側邊的加油口加</td><td><b>引擎</b>裡；從引擎上方的<b>機油蓋口</b>加（不是機油尺孔）</td></tr>
+<tr><td>多久補</td><td>開到快沒了就去加油站加</td><td>定期檢查、<b>定期更換</b>；機油濾清器依使用手冊換</td></tr>
+<tr><td>怎麼看</td><td>儀表板燃油錶：F 滿、<b>E 快沒油</b></td><td><b>平地、熄火後等幾分鐘</b>，用機油尺看是否在上下限之間</td></tr>
+<tr><td>警示燈</td><td><span class="ico"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="5" y="5" width="17" height="26" rx="2" fill="#f0a800"/><rect x="8" y="8" width="11" height="8" rx="1" fill="#fff"/><rect x="2" y="30" width="23" height="4" rx="1" fill="#f0a800"/><path d="M22 12h4l4 4v12a2.4 2.4 0 0 1-4.8 0v-6H22" fill="none" stroke="#f0a800" stroke-width="2.5" stroke-linejoin="round"/></svg></span><b>黃色加油機</b>＝油快沒了，去加油</td><td><span class="ico"><svg viewBox="0 0 52 32" width="52" height="32" aria-hidden="true"><rect x="5" y="14" width="26" height="12" rx="2" fill="#e5484d"/><rect x="14" y="9" width="7" height="5" fill="#e5484d"/><path d="M5 16H1v7h4" fill="none" stroke="#e5484d" stroke-width="2.5"/><path d="M31 17L45 11l2 3-14 11z" fill="#e5484d"/><path d="M47 18q3 5 0 8q-3-3 0-8z" fill="#e5484d"/></svg></span><b>紅色油壺</b>＝機油壓力不足，<b>立刻安全停車熄火</b></td></tr>
+<tr><td>常考陷阱</td><td>加油要<b>熄火</b>、<b>嚴禁撥接手機</b>、嚴禁煙火；加完確實關好油箱蓋</td><td>加<b>太多</b>也不好：火星塞積碳、耗油、馬力降低</td></tr></table></div>
+<h4>看排氣管的煙</h4>
+<ul><li><b>無色</b>＝正常。</li><li><b>黑煙</b>＝燃油<b>燃燒不完全</b>（燃油太多、空氣不夠）。</li><li><b>藍白煙</b>＝引擎在<b>燒機油</b>。</li></ul>
+<h4>車上其他的「油」：五油</h4>
+<p><b>燃油、機油、煞車油、動力方向機油、變速箱油</b>。煞車油要用<b>同廠牌同規格</b>，絕對<b>不能用機油代替</b>；潑到烤漆要<b>立刻用清水沖</b>。動力方向機油漏光 → 方向盤還能轉，但會變很重。</p>`},
+{id:'main',t:'幹線道 vs 支線道，怎麼分？',q:'幹線、支線是什麼？長怎樣？',ask:1,re:/幹線|支線|幹、支|幹道|讓路線|閃光紅|閃光黃|停車再開/,h:`
+<p><b>幹線道 = 主要的大路（通常較寬、車道較多）；支線道 = 接進大路的小路、巷道。</b>在沒有紅綠燈（或紅綠燈故障、沒有人指揮）的路口：<b>支線道車要暫停，讓幹線道車先走。</b></p>
+<svg class="dia" viewBox="0 0 360 300" role="img" aria-label="幹線道與支線道交叉路口俯視圖"><rect x="0" y="90" width="360" height="120" fill="#4a5260"/><rect x="150" y="0" width="60" height="300" fill="#4a5260"/><line x1="0" y1="147" x2="150" y2="147" stroke="#f5c400" stroke-width="3"/><line x1="0" y1="153" x2="150" y2="153" stroke="#f5c400" stroke-width="3"/><line x1="210" y1="147" x2="360" y2="147" stroke="#f5c400" stroke-width="3"/><line x1="210" y1="153" x2="360" y2="153" stroke="#f5c400" stroke-width="3"/><line x1="0" y1="120" x2="146" y2="120" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/><line x1="214" y1="120" x2="360" y2="120" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/><line x1="0" y1="180" x2="146" y2="180" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/><line x1="214" y1="180" x2="360" y2="180" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/><line x1="180" y1="0" x2="180" y2="86" stroke="#f5c400" stroke-width="3" stroke-dasharray="12 10"/><line x1="180" y1="214" x2="180" y2="300" stroke="#f5c400" stroke-width="3" stroke-dasharray="12 10"/><rect x="181" y="214" width="29" height="5" fill="#fff"/><text x="195.5" y="250" fill="#fff" font-size="20" font-weight="900" text-anchor="middle">停</text><rect x="184" y="258" width="23" height="40" rx="8" fill="#e5484d"/><rect x="189" y="268" width="13" height="12" rx="3" fill="#ffffffb0"/><rect x="189" y="282" width="13" height="8" rx="2" fill="#ffffff70"/><path d="M152 78h9l-4.5 8z" fill="#fff"/><path d="M162 78h9l-4.5 8z" fill="#fff"/><path d="M172 78h9l-4.5 8z" fill="#fff"/><line x1="226" y1="236" x2="226" y2="262" stroke="#8a94a6" stroke-width="3"/><path d="M219.5 220.5h13l9 9v13l-9 9h-13l-9-9v-13z" fill="#d93025" stroke="#fff" stroke-width="2"/><text x="226" y="241" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">停</text><line x1="132" y1="40" x2="132" y2="70" stroke="#8a94a6" stroke-width="3"/><path d="M114 22h36l-18 30z" fill="#fff" stroke="#d93025" stroke-width="4" stroke-linejoin="round"/><text x="132" y="37" fill="#d93025" font-size="12" font-weight="900" text-anchor="middle">讓</text><rect x="40" y="186" width="58" height="20" rx="7" fill="#2b9a66"/><rect x="74" y="190" width="12" height="12" rx="2" fill="#ffffffb0"/><rect x="262" y="94" width="58" height="20" rx="7" fill="#2b9a66"/><rect x="274" y="98" width="12" height="12" rx="2" fill="#ffffffb0"/><text x="8" y="140" fill="#fff" font-size="14" font-weight="700">幹線道（車道多）</text><text x="108" y="200" fill="#fff" font-size="13" font-weight="700">先行</text><text x="8" y="20" fill="currentColor" font-size="13" font-weight="700">倒三角「讓路線」</text><text x="8" y="38" fill="currentColor" font-size="13">＝減速，讓幹線車</text><text x="218" y="20" fill="currentColor" font-size="14" font-weight="700">支線道（窄、車道少）</text><rect x="218" y="40" width="22" height="22" rx="5" fill="#1d2330"/><circle cx="229" cy="51" r="7" fill="#f5b800"/><circle cx="229" cy="51" r="10" fill="none" stroke="#f5b800" stroke-width="1.5" opacity=".6"/><text x="246" y="56" fill="currentColor" font-size="13" font-weight="700">幹線：閃光黃燈</text><text x="246" y="236" fill="currentColor" font-size="13" font-weight="700">停止線＋「停」字</text><text x="246" y="254" fill="currentColor" font-size="13">＝完全停車再開</text><rect x="8" y="232" width="22" height="22" rx="5" fill="#1d2330"/><circle cx="19" cy="243" r="7" fill="#ff3b30"/><circle cx="19" cy="243" r="10" fill="none" stroke="#ff3b30" stroke-width="1.5" opacity=".6"/><text x="36" y="248" fill="currentColor" font-size="13" font-weight="700">支線：閃光紅燈</text><text x="8" y="282" fill="currentColor" font-size="13">（紅色車要停讓）</text></svg>
+<h4>怎麼認出自己在「支線道」？</h4>
+<div class="two">
+<div class="box r"><h4>你在支線道（要讓）</h4><ul>
+<li>路邊有紅色八角形<b>「停」</b>標誌，或地上有<b>停止線＋「停」字</b> → <b>完全停車</b>，再開。</li>
+<li>路邊有倒三角形<b>「讓」</b>標誌，或地上一排<b>白色倒三角形（讓路線）</b> → <b>減速</b>，讓幹線車先走（不一定要完全停）。</li>
+<li>路口號誌是<b>閃光紅燈</b> → 等於停車再開。</li></ul></div>
+<div class="box g"><h4>你在幹線道（先行，但要小心）</h4><ul>
+<li>路口號誌是<b>閃光黃燈</b> → 減速接近、注意安全、小心通過。</li>
+<li>自己方向沒有停、讓的標誌標線。</li>
+<li>幹線車也不能衝：仍要減速注意，預防有人違規（防禦駕駛）。</li></ul></div></div>
+<h4>如果什麼都沒標示？</h4>
+<ul><li>沒有標誌、標線、號誌劃分幹支線 → <b>少線道讓多線道</b>（車道少的那條就當支線）。</li>
+<li>車道數也一樣 → 看下一張卡「路權怎麼判斷」。</li></ul>`},
+{id:'row',t:'路權怎麼判斷？（誰該讓誰）',q:'路權怎麼判斷？',ask:1,re:/路權|左方車|右方車|讓直行|圓環|上坡車|下坡車|先行/,h:`
+<p><b>路權 = 誰有權利先走。</b>考試題目幾乎都在問「誰該讓誰」。由上往下一關一關問自己，<b>第一個符合的就是答案</b>：</p>
+<ol class="ladder">
+<li><b>有交通警察（交通指揮人員）在指揮嗎？</b><span>→ 聽警察的。警察手勢和紅綠燈不一樣時，<b>以警察為準</b>。</span></li>
+<li><b>有紅綠燈（號誌）嗎？</b><span>→ 依燈號。但綠燈<b>轉彎</b>時，仍要讓直行車和行人。</span></li>
+<li><b>有停／讓的標誌標線、閃光號誌嗎？</b><span>→ 有「停」「讓」、閃紅燈的那一邊就是<b>支線道，要讓幹線道</b>。</span></li>
+<li><b>都沒標示？比車道數。</b><span>→ <b>少線道讓多線道</b>。</span></li>
+<li><b>車道數一樣？比方向。</b><span>→ <b>轉彎車讓直行車</b>。</span></li>
+<li><b>兩台都直行（或都轉彎）？比左右。</b><span>→ <b>左方車讓右方車</b>，也就是「右邊來的車先走」。</span></li>
+</ol>
+<svg class="dia" viewBox="0 0 360 270" role="img" aria-label="左方車讓右方車示意圖"><defs><marker id="ag2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b9a66"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e5484d"/></marker></defs><rect x="0" y="95" width="360" height="72" fill="#4a5260"/><rect x="144" y="0" width="72" height="270" fill="#4a5260"/><line x1="0" y1="131" x2="140" y2="131" stroke="#f5c400" stroke-width="3" stroke-dasharray="12 10"/><line x1="220" y1="131" x2="360" y2="131" stroke="#f5c400" stroke-width="3" stroke-dasharray="12 10"/><line x1="180" y1="0" x2="180" y2="91" stroke="#f5c400" stroke-width="3" stroke-dasharray="12 10"/><line x1="180" y1="171" x2="180" y2="270" stroke="#f5c400" stroke-width="3" stroke-dasharray="12 10"/><rect x="46" y="138" width="56" height="22" rx="7" fill="#e5484d"/><rect x="82" y="142" width="12" height="14" rx="2" fill="#ffffffb0"/><text x="58" y="154" fill="#fff" font-size="13" font-weight="900">A</text><path d="M108 149H134" stroke="#e5484d" stroke-width="5" stroke-linecap="round" marker-end="url(#ar2)"/><rect x="187" y="196" width="22" height="56" rx="7" fill="#2b9a66"/><rect x="191" y="202" width="14" height="12" rx="2" fill="#ffffffb0"/><text x="198" y="240" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">B</text><path d="M198 190V170" stroke="#2b9a66" stroke-width="5" stroke-linecap="round" marker-end="url(#ag2)"/><text x="8" y="24" fill="currentColor" font-size="15" font-weight="800">右邊來的車先走</text><text x="8" y="46" fill="currentColor" font-size="13">A 往右開，B 從 A 的</text><text x="8" y="64" fill="currentColor" font-size="13">右手邊開過來</text><text x="8" y="190" fill="#e5484d" font-size="14" font-weight="800">A 是「左方車」</text><text x="8" y="210" fill="#e5484d" font-size="14" font-weight="800">→ 暫停讓 B</text><text x="226" y="214" fill="#2b9a66" font-size="14" font-weight="800">B 是「右方車」</text><text x="226" y="234" fill="#2b9a66" font-size="14" font-weight="800">→ 先行</text><text x="226" y="24" fill="currentColor" font-size="12">（兩車都直行、</text><text x="226" y="42" fill="currentColor" font-size="12">道路等級相同時）</text></svg>
+<div class="box r"><h4>不管上面哪一關，這些永遠要讓</h4><ul>
+<li><b>行人</b>：行人穿越道上有人（或準備走上去）就要停讓；盲人（白手杖、導盲犬）一律停讓。</li>
+<li><b>救護車、消防車、警車</b>鳴警笛執行任務：就算你是綠燈也要讓。</li>
+<li><b>火車</b>（平交道）、<b>捷運</b>（共用路口）。</li></ul></div>
+<h4>特殊場合</h4>
+<ul><li><b>圓環</b>：要進圓環的車，讓<b>已在圓環內</b>的車先走；多車道圓環，外側讓內側。</li>
+<li><b>山路、陡坡會車</b>：<b>下坡車讓上坡車</b>；靠山壁的車讓道路外緣（靠懸崖）的車。</li>
+<li><b>變換車道、超車、起步</b>：都要讓原本在那條車道直行、行進中的車。</li>
+<li><b>左轉車和對向右轉車要轉進同一條車道</b>：<b>右轉車讓左轉車</b>（題庫答案）。</li>
+<li>二車道併成一車道：讓直行車道先行；塞車時<b>交互輪流（拉鍊式）</b>。</li></ul>
+<p class="cap">注意：「先到路口的先走」、「車大的先走」、「按喇叭的先走」都是錯的選項。</p>`},
 {id:'speed',t:'速限整理',re:/速限|時速|公里/,h:`
 <div class="tw"><table><tr><th>情況（沒有速限標誌時）</th><th>最高時速</th></tr>
 <tr><td>一般道路</td><td><b>50</b> 公里</td></tr>
@@ -304,7 +412,7 @@ const NB={};NOTES.forEach(n=>NB[n.id]=n);
 
 /* ---------- 儲存 ---------- */
 const KEY='drivetest-v1';
-let S={r:{},star:[],wrong:[],exams:[],t:0,z:0};
+let S={r:{},star:[],wrong:[],exams:[],t:0,z:0,mk:{}};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* 雲端同步：存到你自己的帳號（data/users/<你的id>/progress，只有你看得到），localStorage 只是快取 */
@@ -313,14 +421,15 @@ const save=()=>{S.t=Date.now();saveLocal();if(cloud){clearTimeout(pushT);pushT=s
 const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
 function merge(a,b){ // 合併兩份紀錄：作答次數取較大值，收藏/錯題取聯集；「清除紀錄」之前的舊資料不合併回來
   if((a.t||0)<(b.t||0))[a,b]=[b,a];
-  const o={r:{...(a.r||{})},star:uni(a.star,b.star),wrong:uni(a.wrong,b.wrong),exams:(a.exams||[]).slice(),t:a.t||0,z:Math.max(a.z||0,b.z||0)};
+  const o={r:{...(a.r||{})},star:uni(a.star,b.star),wrong:uni(a.wrong,b.wrong),exams:(a.exams||[]).slice(),t:a.t||0,z:Math.max(a.z||0,b.z||0),mk:a.mk||b.mk||{}};
   if((b.t||0)>o.z){
     for(const[id,x]of Object.entries(b.r||{})){const y=o.r[id];o.r[id]=y?[Math.max(y[0],x[0]),Math.max(y[1],x[1]),y[2]||x[2]]:x}
     const k=new Set(o.exams.map(e=>e.d+'|'+e.s));(b.exams||[]).forEach(e=>{if(!k.has(e.d+'|'+e.s))o.exams.push(e)});
   }else{o.wrong=(a.wrong||[]).slice()}
   o.wrong=o.wrong.filter(id=>o.r[id]&&o.r[id][2]===2||(a.wrong||[]).includes(id));
   return o}
-const body=()=>JSON.stringify({r:S.r,star:S.star,wrong:S.wrong,exams:S.exams,t:S.t,z:S.z});
+const pk=x=>JSON.stringify({r:x.r,star:x.star,wrong:x.wrong,exams:x.exams,t:x.t,z:x.z,mk:x.mk||{}});
+const body=()=>pk(S);
 async function push(){
   if(!cloud)return;if(writing){again=true;return}
   const b=body();if(b===lastCloud)return;
@@ -337,11 +446,12 @@ function syncHTML(){
 function applyCloud(d){
   let c=null;try{c=JSON.parse(d.s)}catch(e){}
   if(!c)return;lastCloud=d.s;
-  const m=merge(S,c),mb=JSON.stringify(m);
-  if(mb!==JSON.stringify({r:S.r,star:S.star,wrong:S.wrong,exams:S.exams,t:S.t,z:S.z})){
-    const ch=JSON.stringify({r:m.r,star:m.star,wrong:m.wrong,exams:m.exams})!==JSON.stringify({r:S.r,star:S.star,wrong:S.wrong,exams:S.exams});
+  const m=merge(S,c);
+  if(pk(m)!==pk(S)){
+    const q=x=>JSON.stringify([x.r,x.star,x.wrong,x.exams]),ch=q(m)!==q(S),cm=JSON.stringify(m.mk||{})!==JSON.stringify(S.mk||{});
     Object.assign(S,m);saveLocal();
     if(ch)({home:renderHome,wrong:renderWrong})[view]?.();
+    if(cm&&view==='notes')NOTES.forEach(n=>paintNote(n.id));
   }
   if(body()!==lastCloud)push();else setSync('ok');
 }
@@ -623,14 +733,96 @@ function renderWrong(){
 /* ---------- 重點觀念 ---------- */
 function renderNotes(){
   foot.classList.add('hide');
-  app.innerHTML=`<h1>重點觀念</h1><p class="sub">把最常搞混的規定整理成一頁。點題目解析裡的「相關觀念」也會跳到這裡。</p>
-  <div class="toc">${NOTES.map(n=>`<a href="#notes" data-j="${n.id}">${esc(n.t.replace(/（.*）|，.*|？.*/,''))}</a>`).join('')}</div>
-  <div class="notes">${NOTES.map(n=>`<section class="note" id="n-${n.id}"><h3>${esc(n.t)}</h3>${n.h}
+  const short=t=>t.replace(/（.*）|，.*|？.*/,'');
+  app.innerHTML=`<h1>重點觀念</h1><p class="sub">把最常搞混的規定整理成一頁。反白任何一段文字，就能用下方工具畫螢光筆、底線或加粗，會存在你的帳號。</p>
+  <div class="asked"><h2><span class="badge">你問的</span>你問過的問題，答案在這裡</h2><div class="askg">${NOTES.filter(n=>n.ask).map(n=>`<a href="#notes" data-j="${n.id}"><b>${esc(n.q)}</b><small>${esc(short(n.t))}</small></a>`).join('')}</div></div>
+  <div class="toc">${NOTES.map(n=>`<a href="#notes" data-j="${n.id}">${esc(short(n.t))}</a>`).join('')}</div>
+  <div class="notes">${NOTES.map(n=>`<section class="note${n.ask?' ask':''}" id="n-${n.id}"><h3>${n.ask?'<span class="badge">你問的</span>':''}${esc(n.t)}</h3><div class="nb" data-n="${n.id}">${n.h}</div>
   <button class="btn sm" data-pr="${n.id}">刷相關題目（${QB.filter(q=>n.re.test(q.q+q.o.join(''))).length} 題）</button></section>`).join('')}</div>`;
   app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();$('n-'+a.dataset.j).scrollIntoView({behavior:'smooth'})});
-  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const n=NB[b.dataset.pr];startPractice(n.t.replace(/（.*）|，.*|？.*/,''),shuffle(QB.filter(q=>n.re.test(q.q+q.o.join(''))).map(q=>q.id)))});
+  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const n=NB[b.dataset.pr];startPractice(short(n.t),shuffle(QB.filter(q=>n.re.test(q.q+q.o.join(''))).map(q=>q.id)))});
+  NOTES.forEach(n=>{const nb=app.querySelector(`.nb[data-n="${n.id}"]`);if(nb)applyMarks(nb,n.id)});
 }
-function showNote(nid){const n=NB[nid];dialog(n.t,`<div class="note" style="border:0;padding:0">${n.h}</div>`)}
+
+/* ---------- 重點觀念：螢光筆／底線／粗體 ----------
+   標記存成「第幾個字到第幾個字」＋原文，只包 <span>，不改字寬，所以不會跑位。 */
+const MK={h:['#FFE45C','#FFAFCC','#9BE7C4','#A0D2FF','#CDB4FF'],u:['#E5484D','#F08C00','#12A594','#3E63DD','#8E4EC6']};
+const MKN={h:['檸檬黃','蜜桃粉','薄荷綠','天空藍','薰衣草'],u:['珊瑚紅','琥珀橘','松綠','寶藍','葡萄紫']};
+let lastSel=null,lastSelT=0;const undo=[];
+function tnodes(root){const a=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode())a.push(n);return a}
+function offAt(L,c,o){const r=document.createRange();r.setStart(c,o);let acc=0;for(const t of L){if(t===c)return acc+o;if(r.comparePoint(t,t.length)<0)acc+=t.length;else break}return acc}
+function selSegs(){
+  const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
+  const R=sel.getRangeAt(0),out=[];
+  app.querySelectorAll('.nb').forEach(nb=>{
+    if(!R.intersectsNode(nb))return;
+    const L=tnodes(nb),len=L.reduce((a,t)=>a+t.length,0);
+    const s=nb.contains(R.startContainer)?offAt(L,R.startContainer,R.startOffset):0;
+    const e=nb.contains(R.endContainer)?offAt(L,R.endContainer,R.endOffset):len;
+    const full=L.map(t=>t.data).join('');
+    if(e>s&&full.slice(s,e).trim())out.push({n:nb.dataset.n,s,e});
+  });
+  return out.length?out:null}
+function nearest(full,txt,pos){if(!txt)return -1;let i=full.indexOf(txt),best=-1;while(i>=0){if(best<0||Math.abs(i-pos)<Math.abs(best-pos))best=i;i=full.indexOf(txt,i+1)}return best}
+function applyMarks(nb,id){
+  const L0=(S.mk||{})[id];if(!L0||!L0.length)return;
+  const T=tnodes(nb),full=T.map(t=>t.data).join(''),V=[];
+  for(const m of L0){let a=m[0],b=m[1];if(full.slice(a,b)!==m[4]){const i=nearest(full,m[4],a);if(i<0)continue;a=i;b=i+m[4].length}V.push([a,b,m[2],m[3]])}
+  if(!V.length)return;
+  const cuts=new Set();V.forEach(m=>{cuts.add(m[0]);cuts.add(m[1])});
+  let acc=0;
+  for(const t of T){
+    const a=acc,b=a+t.length;acc=b;
+    if(!V.some(m=>m[0]<b&&m[1]>a))continue;
+    const pts=[...cuts].filter(x=>x>a&&x<b).sort((x,y)=>x-y),pcs=[];
+    let nd=t,pos=a;for(const x of pts){const rest=nd.splitText(x-pos);pcs.push([nd,pos,x]);nd=rest;pos=x}pcs.push([nd,pos,b]);
+    for(const[n,ps,pe]of pcs){
+      if(pe<=ps||!n.data.trim())continue;
+      const on=V.filter(m=>m[0]<=ps&&m[1]>=pe);if(!on.length)continue;
+      const sp=document.createElement('span');sp.className='mk';
+      for(const m of on){if(m[2]==='h'){sp.classList.add('h');sp.style.setProperty('--h',MK.h[m[3]])}else if(m[2]==='u'){sp.classList.add('u');sp.style.setProperty('--u',MK.u[m[3]])}else sp.classList.add('b')}
+      n.parentNode.insertBefore(sp,n);sp.appendChild(n);
+    }
+  }
+}
+function paintNote(id){const nb=app.querySelector(`.nb[data-n="${id}"]`);if(!nb)return;nb.innerHTML=NB[id].h;applyMarks(nb,id)}
+function cutMk(L,s,e,kinds,full){const o=[];for(const m of L){if(!kinds.includes(m[2])||m[1]<=s||m[0]>=e){o.push(m);continue}
+  if(m[0]<s)o.push([m[0],s,m[2],m[3],full.slice(m[0],s)]);if(m[1]>e)o.push([e,m[1],m[2],m[3],full.slice(e,m[1])])}return o}
+function coveredMk(L,s,e,k){const ms=L.filter(m=>m[2]===k&&m[1]>s&&m[0]<e).sort((a,b)=>a[0]-b[0]);let p=s;for(const m of ms){if(m[0]>p)return false;p=Math.max(p,m[1])}return p>=e}
+function mkHint(t){const h=$('mkHint');if(h)h.textContent=t}
+function mkAct(k,c){
+  const g=selSegs()||(Date.now()-lastSelT<20000?lastSel:null);
+  if(!g){mkHint('先用手指或滑鼠反白一段文字，再點顏色');return}
+  undo.push(JSON.stringify(S.mk||{}));if(undo.length>50)undo.shift();
+  S.mk=S.mk||{};
+  for(const{n,s,e}of g){
+    const nb=app.querySelector(`.nb[data-n="${n}"]`);if(!nb)continue;
+    nb.innerHTML=NB[n].h;const full=tnodes(nb).map(t=>t.data).join('');
+    // 先把舊標記對回目前內容
+    let L=[];for(const m of S.mk[n]||[]){if(full.slice(m[0],m[1])===m[4])L.push(m.slice());else{const i=nearest(full,m[4],m[0]);if(i>=0)L.push([i,i+m[4].length,m[2],m[3],m[4]])}}
+    if(k==='x')L=cutMk(L,s,e,['h','u','b'],full);
+    else if(k==='b'){const cov=coveredMk(L,s,e,'b');L=cutMk(L,s,e,['b'],full);if(!cov)L.push([s,e,'b',0,full.slice(s,e)])}
+    else{L=cutMk(L,s,e,[k],full);L.push([s,e,k,c,full.slice(s,e)])}
+    if(L.length)S.mk[n]=L;else delete S.mk[n];
+    applyMarks(nb,n);
+  }
+  try{getSelection().removeAllRanges()}catch(e){}
+  lastSel=null;save();
+  mkHint(k==='x'?'已擦掉 ✓':k==='b'?'已切換粗體 ✓':`已畫上${MKN[k][c]}${k==='h'?'螢光筆':'底線'} ✓`);
+}
+function mkUndo(){if(!undo.length){mkHint('沒有可以復原的動作');return}S.mk=JSON.parse(undo.pop());save();NOTES.forEach(n=>paintNote(n.id));mkHint('已復原 ✓')}
+{
+  const bar=$('mkbar');
+  $('swH').innerHTML=MK.h.map((c,i)=>`<button class="swb" type="button" data-k="h" data-c="${i}" style="--c:${c}" aria-label="${MKN.h[i]}螢光筆"></button>`).join('');
+  $('swU').innerHTML=MK.u.map((c,i)=>`<button class="swb u" type="button" data-k="u" data-c="${i}" style="--c:${c}" aria-label="${MKN.u[i]}底線">A</button>`).join('');
+  bar.addEventListener('mousedown',e=>e.preventDefault());
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.k)mkAct(b.dataset.k,+b.dataset.c);
+    else if(b.id==='mkB')mkAct('b',0);else if(b.id==='mkX')mkAct('x',0);else if(b.id==='mkZ')mkUndo();
+    else if(b.id==='mkMin'){bar.classList.toggle('min');b.textContent=bar.classList.contains('min')?'✎ 標記工具':'收起'}});
+  document.addEventListener('selectionchange',()=>{if(view!=='notes')return;const g=selSegs();if(g){lastSel=g;lastSelT=Date.now();mkHint('已選取，點一個顏色就會畫上')}});
+}
+function showNote(nid){const n=NB[nid];dialog(n.t,`<div class="note" style="border:0;padding:0"><div class="nb" data-n="${nid}">${n.h}</div></div>`);const nb=$('dlgB').querySelector('.nb');if(nb)applyMarks(nb,nid)}
 
 /* ---------- 共用 ---------- */
 const dlg=$('dlg');
@@ -644,6 +836,7 @@ function route(){
   view=(location.hash||'#home').slice(1);
   if(!['home','practice','exam','wrong','notes'].includes(view))view='home';
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  document.body.classList.toggle('nv',view==='notes');$('mkbar').classList.toggle('hide',view!=='notes');
   ({home:renderHome,practice:renderPractice,exam:renderExam,wrong:renderWrong,notes:renderNotes})[view]();
   scrollTo(0,0);
 }
