@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汽車筆試刷題</title>
+<meta name="claude:search" content="汽車駕照筆試的刷題與模擬考工具，收錄新版汽車筆試題庫 1090 題。逐題作答後立即以綠色與紅色標出對錯，每題都有解析按鈕，另有分類練習、背題模式、40 題計時模擬考、錯題本、收藏、關鍵字搜尋與重點觀念整理（國道與快速公路差別、內外側車道、速限、安全距離、酒駕罰則、標線標誌）。介面像手機上的駕照考試 App，交通標誌藍為主色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f8,#0b1220);--card:light-dark(#ffffff,#141e31);--ink:light-dark(#0d1b2e,#e8eef8);--mute:light-dark(#5a6b83,#9aabc4);
+--line:light-dark(#d6deea,#26344d);--blue:#1559c9;--blue2:light-dark(#e3edff,#18294a);--red:#d92b3a;--redbg:light-dark(#fde8ea,#3a1820);
+--ok:#139a54;--okbg:light-dark(#e2f6ea,#123224);--yel:#f5b800;--yelbg:light-dark(#fff6d6,#3a3112)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+img{max-width:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0003}
+.hd{display:flex;align-items:center;gap:12px;min-height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;white-space:nowrap;background:none;border:0;color:#fff;padding:0}
+.logo svg{flex:none}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;opacity:.85}
+nav a.on{background:#fff;color:var(--blue);opacity:1}
+@media(max-width:560px){.logo span{display:none}nav a{padding:8px 10px;font-size:14px}}
+main{padding:20px 0 120px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:8px 0 6px;font-weight:900}
+h2{font-size:21px;margin:28px 0 12px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(24px,5vw,34px);line-height:1.1;font-weight:900}
+.stat small{color:var(--mute);font-size:13px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:18px;padding:18px;min-height:96px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:18px}
+.go small{font-weight:400;color:var(--mute);font-size:14px}
+.go.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.go.pri small{color:#dbe6ff}
+.go.red{background:var(--red);color:#fff;border-color:var(--red)}.go.red small{color:#ffe0e3}
+.go:active{transform:scale(.98)}
+.cats{display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.cat .t{font-weight:700}.cat .t i{font-style:normal;color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
+.cat .n{font-size:14px;color:var(--mute);text-align:right}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .g{background:var(--ok)}.bar .r{background:var(--red)}
+.arch{font-size:14px;color:var(--mute);margin:16px 0 6px;font-weight:700}
+.search{display:flex;gap:8px;margin:8px 0}
+.search input{flex:1;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+/* practice */
+.ptop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ptop .ttl{font-weight:700;flex:1}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .2s}
+.qcard{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:clamp(16px,3.5vw,26px);box-shadow:0 6px 24px #0d1b2e10}
+.qmeta{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:700}
+:root[data-theme=dark] .tag{color:#9cc0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#9cc0ff}}
+.qno{font-weight:900;color:var(--mute);font-size:14px}
+.star{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;padding:8px;color:var(--mute)}
+.star.on{color:var(--yel)}
+.qtext{font-size:clamp(18px,2.6vw,20px);font-weight:500;margin:4px 0 14px;line-height:1.65}
+.fig{display:flex;justify-content:center;background:#fff;border-radius:14px;padding:10px;margin:0 0 14px;border:1px solid var(--line)}
+.fig img{max-height:180px;object-fit:contain}
+.fig.full img{max-height:none;width:100%;max-width:560px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;min-height:56px;font-size:17px;line-height:1.55;transition:background .15s,border-color .15s}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-weight:900;font-size:15px;margin-top:-1px}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt[disabled]{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--redbg)}.opt.bad .k{background:var(--red);color:#fff}
+.opt.pick{border-color:var(--blue);background:var(--blue2)}.opt.pick .k{background:var(--blue);color:#fff}
+.opt .mk{margin-left:auto;font-weight:900;flex:none;padding-left:6px}
+.opt.ok .mk{color:var(--ok)}.opt.bad .mk{color:var(--red)}
+.verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:700}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--redbg);color:var(--red)}
+.verdict .btn{margin-left:auto;font-weight:700}
+.exp{margin-top:12px;border-radius:14px;background:var(--yelbg);border:1px solid color-mix(in srgb,var(--yel) 45%,transparent);padding:14px 16px;line-height:1.75}
+.exp h4{margin:0 0 6px;font-size:15px}
+.exp p{margin:0 0 6px}
+.exp .rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--blue);color:var(--blue);background:var(--card);border-radius:999px;padding:4px 12px;font-size:14px;min-height:34px}
+:root[data-theme=dark] .chip{color:#9cc0ff;border-color:#4b7fd6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip{color:#9cc0ff;border-color:#4b7fd6}}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:15;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;gap:8px;align-items:center}
+.foot .btn{flex:1}
+.foot .btn.mid{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:50vh;overflow:auto;padding:2px}
+.grid button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;font-size:13px;font-weight:700}
+.grid .g{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.grid .r{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.grid .a{background:var(--blue2);border-color:var(--blue)}
+.grid .cur{outline:3px solid var(--blue)}
+dialog{border:0;border-radius:20px;padding:18px;background:var(--card);color:var(--ink);width:min(560px,calc(100% - 24px));box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dh{display:flex;align-items:center;margin-bottom:10px}.dh b{flex:1;font-size:18px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);user-select:none}
+.toggle input{width:20px;height:20px;accent-color:var(--blue)}
+/* exam */
+.timer{font-variant-numeric:tabular-nums;font-weight:900;background:var(--blue2);color:var(--blue);padding:4px 12px;border-radius:999px}
+.timer.low{background:var(--redbg);color:var(--red)}
+.score{text-align:center;background:var(--card);border-radius:20px;padding:26px 16px;border:1px solid var(--line)}
+.score .num{font-size:clamp(56px,14vw,88px);font-weight:900;line-height:1}
+.score .pass{color:var(--ok)}.score .fail{color:var(--red)}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item .h{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.item .h b{color:var(--ink)}
+.item .qq{font-weight:500;margin-bottom:6px}
+.item .ans{font-size:15px}
+.item .ans .y{color:var(--red);font-weight:700}.item .ans .c{color:var(--ok);font-weight:700}
+.item img{max-height:120px;background:#fff;border-radius:8px;padding:4px;display:block;margin:6px 0}
+.empty{text-align:center;color:var(--mute);padding:40px 16px;background:var(--card);border-radius:18px;border:1px dashed var(--line)}
+/* notes */
+.notes{display:grid;gap:14px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 12px;scroll-margin-top:76px}
+.note h3{margin:0 0 10px;font-size:20px;line-height:1.3}
+.note p,.note li{line-height:1.75}
+.note ul{padding-left:20px;margin:6px 0}
+.note .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+@media(max-width:560px){.note .two{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:14px;padding:12px 14px;background:var(--blue2)}
+.box.r{background:var(--redbg)}.box.y{background:var(--yelbg)}.box.g{background:var(--okbg)}
+.box h4{margin:0 0 4px;font-size:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--blue2);font-weight:700}
+.road{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:0;border-radius:12px;overflow:hidden;margin:10px 0;font-size:13px;text-align:center;font-weight:700}
+.road div{padding:14px 4px;background:#3b4350;color:#fff;border-right:2px dashed #fff}
+.road .med{background:#f5b800;color:#3b2a00;border-right:0;writing-mode:vertical-rl;padding:8px 6px}
+.road .sh{background:#6b7380;border-right:0;writing-mode:vertical-rl;padding:8px 6px}
+.road div:nth-child(4){border-right:3px solid #fff}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.toc a{flex:none;text-decoration:none;color:var(--blue);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+:root[data-theme=dark] .toc a{color:#9cc0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .toc a{color:#9cc0ff}}
+mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.hide{display:none!important}
+.kbd{font-size:13px;color:var(--mute);margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<button class="logo" id="logo" aria-label="回首頁"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><circle cx="17" cy="17" r="12.5" fill="none" stroke="#d92b3a" stroke-width="4"/><text x="17" y="22.5" text-anchor="middle" font-size="14" font-weight="900" fill="#0d1b2e" font-family="Arial">40</text></svg><span>汽車筆試刷題</span></button>
+<nav id="nav"><a href="#home" data-v="home">首頁</a><a href="#practice" data-v="practice">刷題</a><a href="#exam" data-v="exam">模擬考</a><a href="#wrong" data-v="wrong">錯題本</a><a href="#notes" data-v="notes">重點觀念</a></nav>
+</div></header>
+<main class="wrap" id="app"><p>載入題庫中…</p></main>
+<div class="foot hide" id="foot"><div class="wrap">
+<button class="btn" id="prev">← 上一題</button>
+<button class="btn mid" id="gridBtn">題號</button>
+<button class="btn pri" id="next">下一題 →</button>
+</div></div>
+<dialog id="dlg"><div class="dh"><b id="dlgT"></b><button class="btn sm" id="dlgX">關閉</button></div><div id="dlgB"></div></dialog>
+
+<script src="questions.js"></script>
+<script src="explain.js"></script>
+<script>
+{
+const QB=window.QB||[], EXP=window.EXP||{};
+const BY={};QB.forEach(q=>BY[q.id]=q);
+const CATS=[
+{c:'A1',n:'禁止不當行為',d:'酒駕、手機、危險駕駛',a:'架構一 正確觀念與態度'},
+{c:'A2',n:'其他觀念',d:'平交道、強制險、環保駕駛、特殊天候、標誌標線',a:'架構一 正確觀念與態度'},
+{c:'B1',n:'路口安全',d:'號誌路口、無號誌路口、停讓行人',a:'架構二 主動停讓文化'},
+{c:'B2',n:'轉彎',d:'左右轉、迴轉',a:'架構二 主動停讓文化'},
+{c:'B3',n:'注意大型車',d:'內輪差、視野死角、不並行',a:'架構二 主動停讓文化'},
+{c:'C1',n:'行駛中注意事項',d:'安全車距、速限、車道',a:'架構三 安全駕駛能力'},
+{c:'C2',n:'正確使用燈光',d:'頭燈、霧燈、方向燈',a:'架構三 安全駕駛能力'},
+{c:'C3',n:'貨物裝載',d:'防止掉落或滲漏',a:'架構三 安全駕駛能力'},
+{c:'C4',n:'事故預防及處理',d:'國道二次事故、急救',a:'架構三 安全駕駛能力'},
+{c:'C5',n:'行車檢查',d:'設備、燈光、儀表',a:'架構三 安全駕駛能力'}];
+const CN={};CATS.forEach(c=>CN[c.c]=c);
+
+/* ---------- 重點觀念 ---------- */
+const NOTES=[
+{id:'hwy',t:'國道、高速公路、快速公路，到底差在哪？',re:/國道|高速公路|快速公路|高速或快速|高、快速|梅花|交流道|匝道|國道公路警察/,h:`
+<p><b>一句話：國道 = 高速公路；快速公路 = 省道等級的「快速道路」。</b>兩者都要遵守《高速公路及快速公路交通管制規則》，所以考題常寫「高速<u>或</u>快速公路」。</p>
+<div class="two">
+<div class="box"><h4>國道（高速公路）</h4><ul><li>例：國道 1 號中山高、國道 3 號（南北向）</li><li>編號標誌：<b>梅花形</b></li><li>主管：交通部<b>高速公路局</b></li><li>事故處理：<b>國道公路警察局</b></li></ul></div>
+<div class="box y"><h4>快速公路</h4><ul><li>例：台 61 西濱、台 64、台 68 等東西向快速公路</li><li>編號標誌：<b>盾形</b>（省道的快速公路版）</li><li>主管：交通部<b>公路局</b></li><li>事故處理：<b>當地縣市警察局</b></li></ul></div>
+</div>
+<p><b>路線編號標誌形狀：</b>國道 = 梅花形、省道 = 盾形、市縣道 = 方形（口訣：<b>梅國、盾省、方縣</b>）。</p>
+<p><b>高快速公路共同規定：</b></p>
+<ul><li>不得<b>路肩</b>超車；路肩只在公告「開放路肩」時才可行駛（看「暫行路肩／禁行路肩」標誌）。</li>
+<li>錯過出口 → <b>繼續開到下一個出口</b>，絕不可倒車或迴轉。</li>
+<li>加速車道、減速車道、單車道匝道 <b>不得超車</b>。</li>
+<li>能見度很低（濃霧、大雨）→ 時速<b>低於 40 公里</b>，或駛離至路肩並開危險警告燈。</li>
+<li>最高速限、匝道速限都「<b>依速限標誌</b>」，題目問固定數字通常是陷阱。</li>
+<li>不得超速競駛、不得低速併行；以閃燈或連按喇叭逼前車讓道罰 3,000～6,000 元。</li>
+<li>違規當場舉發：<b>罰鍰＋記點</b>。</li></ul>`},
+{id:'lane',t:'內側車道 vs 外側車道（最常搞混）',re:/內側|外側|內車道|外車道|超車道|中線車道|緊鄰/,h:`
+<p><b>內側 = 靠近道路中央（分隔島／雙黃線）那一邊，在台灣就是「左邊」；外側 = 靠路肩、人行道的「右邊」。</b></p>
+<div class="road" aria-label="同向三車道示意"><div class="med">中央分隔</div><div>內側車道<br>（最左）</div><div>中線車道</div><div>外側車道<br>（最右）</div><div class="sh">路肩</div></div>
+<h4>高速／快速公路</h4>
+<ul><li>內側車道是<b>超車道</b>；但小型車在不堵塞時，可用該路段<b>最高速限</b>行駛內側車道。</li>
+<li>最高速限 90 以上的路段，時速<b>低於 80</b> 的慢速小型車 → 行駛<b>外側車道</b>。</li>
+<li><b>大型車</b>應行駛<b>外側車道</b>；要超車只能<b>暫時</b>利用「緊鄰外側車道的那一個車道」，不能跑到內側超車道。</li></ul>
+<h4>一般道路</h4>
+<ul><li>小型車內、外側車道<b>都可以</b>開；速度較慢應靠外側，且<b>不得任意變換車道</b>。</li>
+<li>大型車在同向<b>三車道以上</b>道路，除準備左轉外，<b>不得行駛內側車道</b>。</li>
+<li>左轉：30 公尺前打方向燈，換入<b>內側車道或左轉車道</b>，行至路口<b>中心處</b>再轉。</li>
+<li>右轉：30 公尺前打方向燈，換入<b>外側車道、右轉車道或慢車道</b>。</li>
+<li>對向轉彎進入多車道：<b>右轉進外側、左轉進內側</b>。</li>
+<li>多車道<b>圓環</b>：外側車道要讓<b>內側</b>車道先行；進入圓環的車讓已在圓環內的車。</li>
+<li>二車道併一車道：讓直行車道先行；塞車時內外側<b>交互輪流（拉鍊式）</b>。</li>
+<li>救護車、消防車執行任務時：內外側車道都可走。</li></ul>`},
+{id:'speed',t:'速限整理',re:/速限|時速|公里/,h:`
+<div class="tw"><table><tr><th>情況（沒有速限標誌時）</th><th>最高時速</th></tr>
+<tr><td>一般道路</td><td><b>50</b> 公里</td></tr>
+<tr><td>設有快慢車道分隔線的<b>慢車道</b></td><td><b>40</b> 公里</td></tr>
+<tr><td>未劃設車道線、行車分向線或分向限制線的道路</td><td><b>30</b> 公里</td></tr>
+<tr><td>高速／快速公路、匝道</td><td>一律<b>依速限標誌</b></td></tr>
+<tr><td>高快速公路能見度很低（濃霧、大雨、強風）</td><td>低於 <b>40</b> 公里</td></tr></table></div>
+<ul><li>紅圈白底數字 = <b>最高速限</b>；藍底白字數字 = <b>最低速限</b>（低於最低速限也會被罰）。</li>
+<li>彎道、隧道、學校、醫院、無號誌路口等 → 減速慢行，作隨時停車準備。</li>
+<li>超速當場舉發：罰鍰<b>並記點</b>。</li></ul>`},
+{id:'dist',t:'安全距離（高快速公路）',re:/安全距離|車距|前後兩車/,h:`
+<div class="two"><div class="box"><h4>小型車</h4><p>時速 ÷ 2 = 公尺<br>例：90 km/h → <b>45 公尺</b>；70 km/h → <b>35 公尺</b></p></div>
+<div class="box y"><h4>大型車</h4><p>時速 − 20 = 公尺<br>例：90 km/h → <b>70 公尺</b></p></div></div>
+<p>雨天、夜間、霧天、路面濕滑要再<b>加大</b>距離。一般道路則用「<b>3 秒原則</b>」：前車經過某固定點後，數 3 秒自己才通過。</p>`},
+{id:'dui',t:'酒駕罰則速記',re:/酒|酒精|酒測|拒測|代駕/,h:`
+<ul><li>標準：吐氣酒精濃度達每公升 <b>0.15 毫克</b>（或血液 0.03%）就不能開；達 <b>0.25 mg/L</b>（血液 0.05%）以上另涉刑責（公共危險罪）。</li>
+<li>喝酒後<b>不得開車</b>——不能靠「自我感覺」或「休息一下」判斷。</li>
+<li>汽車初犯：罰 <b>3 萬 6 千～15 萬</b>元＋吊扣駕照＋移置保管車輛＋講習。</li>
+<li><b>拒測</b>：罰 <b>18 萬</b>元、吊銷駕照、當場移置保管車輛、講習。</li>
+<li><b>10 年內</b>第 2 次 = 累犯：最高額罰鍰（15 萬）＋吊銷駕照；第 3 次起每次<b>加罰 9 萬</b>、吊銷駕照、<b>公布姓名照片</b>。</li>
+<li>酒駕車輛：吊扣該車<b>牌照 2 年</b>；肇事致人重傷或死亡：吊銷駕照、<b>終身不得考領</b>。</li>
+<li>同車 18～70 歲乘客（無正當理由）<b>一起罰</b>。</li>
+<li>重新考照後須裝<b>酒精鎖</b>（車輛點火自動鎖定裝置），強制使用 <b>1 年</b>。</li></ul>`},
+{id:'mark',t:'標線：黃線、白線怎麼分',re:/標線|黃色|白色|雙實線|虛線|實線|分向|枕木紋|網狀|停止線/,h:`
+<div class="tw"><table><tr><th>標線</th><th>意思</th></tr>
+<tr><td>黃色虛線（行車分向線）</td><td>分隔對向車流，<b>可</b>跨越超車</td></tr>
+<tr><td>黃色雙實線（分向限制線）</td><td>雙向禁止超車，<b>禁止跨越、迴轉、左轉切入</b></td></tr>
+<tr><td>黃色單實線（分向限制線）</td><td>禁止跨越</td></tr>
+<tr><td>黃色實線＋虛線並排</td><td>單向禁止超車：<b>靠實線那側</b>不可跨越，靠虛線側可以</td></tr>
+<tr><td>白色虛線（車道線）</td><td>同向車道分隔，可變換車道</td></tr>
+<tr><td>白色雙實線</td><td>禁止變換車道（兩邊都不行）</td></tr>
+<tr><td>白色實線＋虛線並排</td><td>單邊禁止變換車道：虛線那側可變換</td></tr>
+<tr><td>路邊紅線</td><td>禁止臨時停車</td></tr>
+<tr><td>路邊黃線</td><td>禁止停車（可臨時停車）</td></tr>
+<tr><td>黃色網狀線</td><td>禁止在線內停車（含臨時停車），塞車時不可停在上面</td></tr>
+<tr><td>枕木紋行人穿越道</td><td>有行人時停在穿越道前，保持至少 <b>3 公尺</b>（約四條枕木紋）</td></tr></table></div>
+<p>記法：<b>黃色管「對向」、白色管「同向」</b>；<b>實線不能跨、虛線可以跨</b>。</p>`},
+{id:'sign',t:'標誌：看形狀就知道類別',re:/標誌|號誌/,h:`
+<div class="two">
+<div class="box r"><h4>禁制標誌</h4><p>紅框<b>圓形</b>（禁止、限制），藍底圓形為「遵行」（如靠右行駛、單行道），倒三角形 = 讓路，八角形 = 停車再開。</p></div>
+<div class="box y"><h4>警告標誌</h4><p>紅邊白底<b>正三角形</b>，黑色圖案：提醒前方路況（彎路、岔路、狹路、當心兒童、雙向道）。</p></div>
+<div class="box"><h4>指示標誌</h4><p>藍底或綠底方形：地名、方向、距離、出口、服務設施。高快速公路指示多為<b>綠底白字</b>。</p></div>
+<div class="box g"><h4>輔助標誌</h4><p>附在主標誌下的方形小牌，補充時間、距離、車種等。</p></div></div>
+<ul><li><b>禁止會車</b>（紅圈，禁制）：該路段兩車不能交會，要讓對向先過；<b>雙向道</b>（三角形，警告）：前方由單向改為雙向。</li>
+<li><b>單行道</b>：藍底長方形白箭頭；<b>道路遵行方向</b>：藍底圓形白箭頭。</li>
+<li>交通指揮人員的手勢 &gt; 號誌燈號 &gt; 標誌標線。</li></ul>`},
+{id:'turn',t:'轉彎、方向燈、讓路順序',re:/轉彎|左轉|右轉|迴轉|方向燈|路口|讓|行人/,h:`
+<ul><li>轉彎、變換車道：全程打方向燈；路口轉彎在<b>30 公尺前</b>打方向燈。</li>
+<li>無號誌路口讓路順序：<b>轉彎車讓直行車</b>；少線道讓多線道；支線道讓幹線道；同等級時<b>左方車讓右方車</b>。</li>
+<li>行人穿越道有行人（或有通行意圖）→ <b>暫停讓行人先行</b>，車頭與行人保持 3 公尺以上。</li>
+<li>綠燈左轉也要讓對向直行車、讓行人；不可占用來車道搶先左轉。</li>
+<li>迴轉：在禁止迴轉、雙黃線、彎道、坡道、隧道、橋樑等處不能迴轉；迴轉前要讓行人與車輛先行。</li>
+<li>聽到救護車、消防車警號：即使綠燈也要<b>靠右／路邊停讓</b>，不可尾隨。</li></ul>`},
+{id:'big',t:'大型車：內輪差與視野死角',re:/大型車|大客車|大貨車|內輪差|死角|聯結車|砂石車/,h:`
+<ul><li><b>內輪差</b>：轉彎時後輪走的路線比前輪更靠內側，車越長差越大。大型車<b>右轉</b>時，右側機車、行人最容易被捲入。</li>
+<li>小車、機車：<b>不要停在大型車右側或右前方</b>、不要與大型車並行，等它轉完再走。</li>
+<li>大型車視野死角：車頭正前方、右側、車尾正後方。看不到對方的照後鏡，對方就看不到你。</li>
+<li>大型車右轉：30 公尺前打方向燈，換入外側車道或右轉車道，路口前減速、注意右後方。</li>
+<li>下坡：用低速檔、<b>引擎煞車</b>，避免煞車過熱失靈。</li></ul>`},
+{id:'acc',t:'事故處理與故障標誌距離',re:/事故|故障|三角|警告燈|危險警告|二次|急救|傷者|CPR|AED|移置/,h:`
+<div class="tw"><table><tr><th>路段</th><th>故障標誌放在車後方</th></tr>
+<tr><td>時速 40 公里以下的路段</td><td><b>5～30</b> 公尺</td></tr>
+<tr><td>時速超過 40 公里的路段</td><td><b>30～100</b> 公尺</td></tr>
+<tr><td>高速公路</td><td><b>100 公尺以上</b></td></tr>
+<tr><td>交通擁擠路段</td><td>懸掛在車身後部</td></tr></table></div>
+<p>國道事故 SOP（預防二次事故）：<b>開危險警告燈 → 車移到路肩 → 人撤到護欄外 → 放故障標誌 → 報警（110）</b>。</p>
+<p>無人傷亡的輕微事故：<b>拍照蒐證後儘速移車</b>，不要在車道上等警察。有人受傷：先救護、通知 119／110，不得移動現場或逃逸。</p>`},
+{id:'rail',t:'鐵路平交道',re:/平交道|鐵路|火車|遮斷器/,h:`
+<ul><li>警鈴響、紅燈閃、遮斷器放下 → <b>停在停止線前</b>，不得搶越。</li>
+<li>無看守、無遮斷器的平交道 → 在軌道外 <b>3～6 公尺</b>前暫停、看、聽，確認無火車再通過。</li>
+<li>平交道內<b>不得超車、迴車、倒車、停車</b>（罰鍰並吊扣駕照）。</li>
+<li>車子卡在軌道上：<b>人先下車離開</b>，按平交道旁<b>緊急按鈕</b>或撥 <b>1933</b> 通知。</li></ul>`},
+{id:'pts',t:'記點、講習、吊扣與吊銷',re:/記點|講習|吊扣|吊銷|罰鍰/,h:`
+<ul><li><b>吊扣</b> = 暫時收走一段時間，期滿可領回；<b>吊銷</b> = 直接作廢，要重新考照（有些還限制年限不得考）。</li>
+<li>1 年內記點達 <b>12 點</b> → 吊扣駕照（並講習）；2 年內被吊扣 2 次再記點 → 吊銷。</li>
+<li>闖紅燈：一般路口 1,800～5,400 元並記點；與捷運共用路口 3,600～10,800 元並記點。</li>
+<li>不停讓行人：1,200～6,000 元、記點、講習；致人受傷：7,200～36,000 元並吊扣駕照 1～2 年。</li>
+<li>未繫安全帶：一般道路 1,500 元；高快速公路 3,000～6,000 元。</li></ul>`}
+];
+const NB={};NOTES.forEach(n=>NB[n.id]=n);
+
+/* ---------- 儲存 ---------- */
+const KEY='drivetest-v1';
+let S={r:{},star:[],wrong:[],exams:[]};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const app=$('app'),foot=$('foot');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const record=(id,ok)=>{const r=S.r[id]||[0,0,0];ok?r[0]++:r[1]++;r[2]=ok?1:2;S.r[id]=r;
+ if(!ok&&!S.wrong.includes(id))S.wrong.push(id);save()};
+const status=id=>(S.r[id]||[])[2]||0;
+
+/* ---------- 練習 session ---------- */
+let P=null; // {title, ids, i, ans:{id:choice}, mode:'practice'|'wrong', memo:false}
+let E=null; // exam
+let view='home';
+
+function startPractice(title,ids,mode){
+  if(!ids.length){toast('這裡沒有題目');return}
+  P={title,ids,i:0,ans:{},mode:mode||'practice',memo:P?P.memo:false,open:{}};
+  go('practice');
+}
+function related(q){
+  const t=q.q+' '+q.o.join(' ');
+  return NOTES.filter(n=>n.re.test(t)).slice(0,3);
+}
+function qHead(q){
+  const c=CN[q.c];
+  return `<div class="qmeta"><span class="qno">第 ${q.id} 題</span><span class="tag">${esc(c.n)}</span>
+  <button class="star ${S.star.includes(q.id)?'on':''}" id="starBtn" aria-label="收藏這題" title="收藏">★</button></div>`;
+}
+function figHTML(q){return q.f?`<div class="fig ${q.ff?'full':''}"><img src="${esc(q.f)}" alt="第 ${q.id} 題圖示"></div>`:''}
+function stemText(q){
+  if(q.q) return esc(q.q);
+  return q.ff?'':'下列圖示的意義是？';
+}
+function optLabel(q,k){return q.o[k]?esc(q.o[k]):`選項 (${k+1})（見上圖）`}
+function expHTML(q){
+  const e=EXP[q.id];
+  const rel=related(q);
+  return `<div class="exp" id="expBox"><h4>解析　正確答案 (${q.a})</h4>
+  ${e?e.split('\n').map(p=>`<p>${esc(p)}</p>`).join(''):`<p>正確答案是 (${q.a})：${optLabel(q,q.a-1)}</p>`}
+  ${rel.length?`<div class="rel">相關觀念：${rel.map(n=>`<button class="chip" data-note="${n.id}">${esc(n.t.replace(/（.*）|，.*|？.*/,''))}</button>`).join('')}</div>`:''}</div>`;
+}
+function renderPractice(){
+  if(!P){app.innerHTML=`<h1>刷題</h1><p class="sub">先從首頁選一個分類或模式開始。</p><button class="btn pri" id="toHome">回首頁選題</button>`;$('toHome').onclick=()=>go('home');foot.classList.add('hide');return}
+  const id=P.ids[P.i],q=BY[id],pick=P.ans[id],done=pick!=null||P.memo;
+  const n=P.ids.length,answered=Object.keys(P.ans).length,right=P.ids.filter(x=>P.ans[x]===BY[x].a).length;
+  let opts=q.o.map((o,k)=>{
+    let cls='',mk='';
+    if(done){ if(k+1===q.a){cls='ok';mk='✓ 正解'} else if(k+1===pick){cls='bad';mk='✗ 你的答案'} }
+    return `<button class="opt ${cls}" data-k="${k+1}" ${done?'disabled':''}><span class="k">${k+1}</span><span>${optLabel(q,k)}</span>${mk?`<span class="mk">${mk}</span>`:''}</button>`}).join('');
+  let verdict='';
+  if(pick!=null){
+    const ok=pick===q.a;
+    verdict=`<div class="verdict ${ok?'ok':'bad'}">${ok?'答對了！':`答錯了，正確答案是 (${q.a})`}
+    <button class="btn sm" id="expBtn" aria-expanded="${P.open[id]?'true':'false'}">${P.open[id]?'收起解析':'看解析'}</button></div>`;
+  } else if(P.memo){
+    verdict=`<div class="verdict ok">背題模式：正確答案 (${q.a})<button class="btn sm" id="expBtn">${P.open[id]?'收起解析':'看解析'}</button></div>`;
+  }
+  app.innerHTML=`<div class="ptop"><span class="ttl">${esc(P.title)}</span>
+  <label class="toggle"><input type="checkbox" id="memo" ${P.memo?'checked':''}>背題模式</label></div>
+  <div class="prog"><i style="width:${(P.i+1)/n*100}%"></i></div>
+  <div class="qcard">${qHead(q)}<div class="qtext">${stemText(q)}</div>${figHTML(q)}
+  <div class="opts">${opts}</div>${verdict}${(done&&P.open[id])?expHTML(q):''}</div>
+  <p class="kbd">第 ${P.i+1} / ${n} 題　本輪答對 ${right} / ${answered}${P.mode==='wrong'?'　（錯題本：答對會自動移出）':''}　鍵盤：1 2 3 作答、← → 換題、E 解析</p>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  const eb=$('expBtn');if(eb)eb.onclick=()=>{P.open[id]=!P.open[id];renderPractice();if(P.open[id])$('expBox')?.scrollIntoView({behavior:'smooth',block:'nearest'})};
+  $('memo').onchange=e=>{P.memo=e.target.checked;renderPractice()};
+  $('starBtn').onclick=()=>toggleStar(id);
+  app.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>showNote(b.dataset.note));
+  foot.classList.remove('hide');
+  $('prev').disabled=P.i===0;$('next').textContent=P.i===n-1?'完成 ✓':'下一題 →';
+}
+function answer(k){
+  const id=P.ids[P.i],q=BY[id];
+  if(P.ans[id]!=null)return;
+  P.ans[id]=k;const ok=k===q.a;record(id,ok);
+  if(ok&&P.mode==='wrong'){S.wrong=S.wrong.filter(x=>x!==id);save()}
+  if(!ok)P.open[id]=true; // 答錯自動展開解析
+  renderPractice();
+}
+function toggleStar(id){S.star.includes(id)?S.star=S.star.filter(x=>x!==id):S.star.push(id);save();const b=$('starBtn');if(b)b.classList.toggle('on')}
+function move(d){
+  if(view==='practice'&&P){
+    if(d>0&&P.i===P.ids.length-1){finishPractice();return}
+    P.i=Math.max(0,Math.min(P.ids.length-1,P.i+d));renderPractice();scrollTo(0,0)}
+  else if(view==='exam'&&E&&!E.done){E.i=Math.max(0,Math.min(E.ids.length-1,E.i+d));renderExam();scrollTo(0,0)}
+}
+function finishPractice(){
+  const n=P.ids.length,a=Object.keys(P.ans).length,r=P.ids.filter(x=>P.ans[x]===BY[x].a).length;
+  dialog('這一輪完成',`<p>作答 ${a} / ${n} 題，答對 <b>${r}</b> 題${a?`（${Math.round(r/a*100)}%）`:''}。</p>
+  <div class="big"><button class="go pri" id="dAgain">再刷一次<small>同一組題目重新打亂</small></button><button class="go red" id="dWrong">練這輪錯的<small>${P.ids.filter(x=>P.ans[x]!=null&&P.ans[x]!==BY[x].a).length} 題</small></button></div>`);
+  $('dAgain').onclick=()=>{closeD();startPractice(P.title,shuffle(P.ids),P.mode)};
+  $('dWrong').onclick=()=>{const w=P.ids.filter(x=>P.ans[x]!=null&&P.ans[x]!==BY[x].a);closeD();startPractice('本輪錯題',w,'wrong')};
+}
+function showGrid(){
+  const s=view==='exam'?E:P;if(!s)return;
+  dialog('題號表',`<div class="grid">${s.ids.map((id,i)=>{
+    let c='';const a=s.ans[id];
+    if(view==='exam'){if(a!=null)c='a'}else if(a!=null)c=a===BY[id].a?'g':'r';
+    return `<button class="${c} ${i===s.i?'cur':''}" data-i="${i}">${i+1}</button>`}).join('')}</div>`);
+  $('dlgB').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.i;closeD();view==='exam'?renderExam():renderPractice();scrollTo(0,0)});
+}
+
+/* ---------- 首頁 ---------- */
+function renderHome(){
+  foot.classList.add('hide');
+  const done=QB.filter(q=>status(q.id)).length;
+  let tot=[0,0];Object.values(S.r).forEach(r=>{tot[0]+=r[0];tot[1]+=r[1]});
+  const acc=tot[0]+tot[1]?Math.round(tot[0]/(tot[0]+tot[1])*100)+'%':'—';
+  let arch='',cats='';
+  CATS.forEach(c=>{
+    if(c.a!==arch){arch=c.a;cats+=`<div class="arch">${esc(arch)}</div>`}
+    const qs=QB.filter(q=>q.c===c.c),g=qs.filter(q=>status(q.id)===1).length,r=qs.filter(q=>status(q.id)===2).length;
+    cats+=`<button class="cat" data-c="${c.c}"><span class="t">${esc(c.n)}<i>${esc(c.d)}</i></span><span class="n">${g+r} / ${qs.length}</span>
+    <span class="bar"><i class="g" style="width:${g/qs.length*100}%"></i><i class="r" style="width:${r/qs.length*100}%"></i></span></button>`;
+  });
+  const last=S.exams.slice(-1)[0];
+  app.innerHTML=`<h1>汽車筆試，今晚刷完</h1>
+  <p class="sub">新版題庫 ${QB.length} 題，每題都有解析。選錯會立刻標紅、正解標綠。</p>
+  <div class="stats"><div class="stat"><b>${done}</b><small>已做過 / ${QB.length}</small></div>
+  <div class="stat"><b>${acc}</b><small>累計正確率</small></div>
+  <div class="stat"><b>${S.wrong.length}</b><small>錯題本</small></div></div>
+  <div class="big">
+  <button class="go pri" id="gNew">繼續刷新題<small>只出還沒做過的，打亂順序</small></button>
+  <button class="go" id="gExam">模擬考 40 題<small>計時 30 分鐘、85 分及格${last?`｜上次 ${last.s} 分`:''}</small></button>
+  <button class="go red" id="gWrong">錯題重練<small>${S.wrong.length} 題，答對就移出</small></button>
+  <button class="go" id="gNotes">重點觀念<small>國道 vs 快速公路、內外車道、速限…</small></button>
+  </div>
+  <h2>搜尋題目</h2>
+  <form class="search" id="sForm"><input id="sIn" type="search" placeholder="例如：內側車道、國道、酒精、平交道" aria-label="搜尋題目"><button class="btn pri">搜尋</button></form>
+  <div id="sOut"></div>
+  <h2>依分類刷題</h2><div class="cats">${cats}</div>
+  <h2>其他</h2>
+  <div class="big"><button class="go" id="gStar">收藏的題目<small>${S.star.length} 題</small></button>
+  <button class="go" id="gImg">只刷圖片題<small>標誌、標線、號誌 ${QB.filter(q=>q.f).length} 題</small></button>
+  <button class="go" id="gAll">全部依題號順序<small>從第 1 題刷到第 ${QB.length} 題</small></button>
+  <button class="go" id="gReset">清除作答紀錄<small>重新開始統計</small></button></div>`;
+  app.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{const c=CN[b.dataset.c];chooseCat(c)});
+  $('gNew').onclick=()=>{const ids=shuffle(QB.filter(q=>!status(q.id)).map(q=>q.id));startPractice('刷新題',ids)};
+  $('gExam').onclick=()=>go('exam');
+  $('gWrong').onclick=()=>go('wrong');
+  $('gNotes').onclick=()=>go('notes');
+  $('gStar').onclick=()=>startPractice('收藏題',S.star.slice());
+  $('gImg').onclick=()=>startPractice('圖片題',shuffle(QB.filter(q=>q.f).map(q=>q.id)));
+  $('gAll').onclick=()=>startPractice('全部題目',QB.map(q=>q.id));
+  $('gReset').onclick=()=>{dialog('清除作答紀錄？',`<p>會清掉作答統計、錯題本與模擬考紀錄（收藏保留）。</p><button class="btn pri" id="dOk">確定清除</button>`);$('dOk').onclick=()=>{S.r={};S.wrong=[];S.exams=[];save();closeD();renderHome()}};
+  $('sForm').onsubmit=e=>{e.preventDefault();search($('sIn').value.trim())};
+}
+function chooseCat(c){
+  const qs=QB.filter(q=>q.c===c.c).map(q=>q.id);
+  const fresh=qs.filter(id=>!status(id)),wr=qs.filter(id=>status(id)===2);
+  dialog(c.n,`<p class="sub">${esc(c.d)}，共 ${qs.length} 題</p><div class="big">
+  <button class="go pri" id="c1">依題號順序<small>${qs.length} 題</small></button>
+  <button class="go" id="c2">隨機打亂<small>${qs.length} 題</small></button>
+  <button class="go" id="c3">只做沒做過的<small>${fresh.length} 題</small></button>
+  <button class="go red" id="c4">這分類錯過的<small>${wr.length} 題</small></button></div>`);
+  $('c1').onclick=()=>{closeD();startPractice(c.n,qs)};
+  $('c2').onclick=()=>{closeD();startPractice(c.n+'（隨機）',shuffle(qs))};
+  $('c3').onclick=()=>{closeD();startPractice(c.n+'（新題）',fresh)};
+  $('c4').onclick=()=>{closeD();startPractice(c.n+'（錯題）',wr,'wrong')};
+}
+function search(k){
+  const out=$('sOut');if(!k){out.innerHTML='';return}
+  const hits=QB.filter(q=>(q.q+q.o.join('')+(EXP[q.id]||'')).includes(k)||String(q.id)===k);
+  const hl=s=>esc(s).split(esc(k)).join(`<mark>${esc(k)}</mark>`);
+  out.innerHTML=hits.length?`<p>找到 <b>${hits.length}</b> 題　<button class="btn sm pri" id="sAll">全部拿來刷</button></p><div class="list">${hits.slice(0,30).map(q=>`<div class="item"><div class="h"><b>第 ${q.id} 題</b>${esc(CN[q.c].n)}</div><div class="qq">${hl(q.q||'（圖片題）')}</div><div class="ans">答案 (${q.a})：${hl(q.o[q.a-1]||'見圖')}</div></div>`).join('')}</div>${hits.length>30?`<p class="sub">只列出前 30 題，按「全部拿來刷」可練全部。</p>`:''}`:'<p class="sub">找不到，換個關鍵字試試。</p>';
+  const b=$('sAll');if(b)b.onclick=()=>startPractice('搜尋：'+k,hits.map(q=>q.id));
+}
+
+/* ---------- 模擬考 ---------- */
+const EXAM_N=40,EXAM_T=30*60;
+let tick=null;
+function newExam(){
+  // 依分類比例抽題
+  const ids=[];const per={};
+  CATS.forEach(c=>per[c.c]=QB.filter(q=>q.c===c.c).map(q=>q.id));
+  CATS.forEach(c=>{const k=Math.round(per[c.c].length/QB.length*EXAM_N);ids.push(...shuffle(per[c.c]).slice(0,k))});
+  let pool=shuffle(QB.map(q=>q.id).filter(x=>!ids.includes(x)));
+  while(ids.length<EXAM_N)ids.push(pool.pop());
+  E={ids:shuffle(ids.slice(0,EXAM_N)),i:0,ans:{},t0:Date.now(),done:false};
+  clearInterval(tick);tick=setInterval(updTimer,1000);renderExam();
+}
+function left(){return Math.max(0,EXAM_T-Math.floor((Date.now()-E.t0)/1000))}
+function updTimer(){const t=$('timer');if(!E||E.done){clearInterval(tick);return}
+ const l=left();if(t){t.textContent=`${String(Math.floor(l/60)).padStart(2,'0')}:${String(l%60).padStart(2,'0')}`;t.classList.toggle('low',l<300)}
+ if(l<=0)submitExam()}
+function renderExam(){
+  if(!E){foot.classList.add('hide');
+    const hist=S.exams.slice(-5).reverse();
+    app.innerHTML=`<h1>模擬考</h1><p class="sub">${EXAM_N} 題、依各分類比例隨機抽題，限時 30 分鐘，每題 2.5 分，<b>85 分及格</b>（錯 6 題以內）。作答中不顯示對錯，交卷後逐題看解析。</p>
+    <button class="go pri" id="eGo" style="width:100%">開始考試<small>準備好就按</small></button>
+    ${hist.length?`<h2>最近成績</h2><div class="list">${hist.map(h=>`<div class="item"><div class="h"><b class="${h.s>=85?'':''}">${h.s} 分</b>${h.s>=85?'及格':'不及格'}　${esc(h.d)}</div></div>`).join('')}</div>`:''}`;
+    $('eGo').onclick=newExam;return}
+  if(E.done){renderResult();return}
+  const id=E.ids[E.i],q=BY[id],pick=E.ans[id];
+  const n=E.ids.length,a=Object.keys(E.ans).length;
+  app.innerHTML=`<div class="ptop"><span class="ttl">模擬考　已答 ${a} / ${n}</span><span class="timer" id="timer">--:--</span><button class="btn sm pri" id="sub">交卷</button></div>
+  <div class="prog"><i style="width:${(E.i+1)/n*100}%"></i></div>
+  <div class="qcard"><div class="qmeta"><span class="qno">第 ${E.i+1} 題</span><span class="tag">${esc(CN[q.c].n)}</span></div>
+  <div class="qtext">${stemText(q)}</div>${figHTML(q)}
+  <div class="opts">${q.o.map((o,k)=>`<button class="opt ${pick===k+1?'pick':''}" data-k="${k+1}"><span class="k">${k+1}</span><span>${optLabel(q,k)}</span></button>`).join('')}</div></div>
+  <p class="kbd">選完自動跳下一題，可按「題號」回頭檢查。</p>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{E.ans[id]=+b.dataset.k;if(E.i<n-1){E.i++;}renderExam();});
+  $('sub').onclick=()=>{const un=n-Object.keys(E.ans).length;
+    dialog('確定交卷？',`<p>${un?`還有 <b>${un}</b> 題沒作答（算錯）。`:'全部都答完了。'}</p><button class="btn pri" id="dOk">交卷</button>`);$('dOk').onclick=()=>{closeD();submitExam()}};
+  foot.classList.remove('hide');$('prev').disabled=E.i===0;$('next').textContent='下一題 →';
+  updTimer();
+}
+function submitExam(){
+  if(!E||E.done)return;E.done=true;clearInterval(tick);
+  let r=0;E.ids.forEach(id=>{const ok=E.ans[id]===BY[id].a;if(ok)r++;if(E.ans[id]!=null)record(id,ok)});
+  E.score=r*2.5;const d=new Date();
+  S.exams.push({s:E.score,d:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`});save();
+  renderResult();scrollTo(0,0);
+}
+function renderResult(){
+  foot.classList.add('hide');
+  const wrong=E.ids.filter(id=>E.ans[id]!==BY[id].a);
+  const pass=E.score>=85;
+  app.innerHTML=`<div class="score"><div class="num ${pass?'pass':'fail'}">${E.score}</div><p><b>${pass?'及格！':'還差一點'}</b>　答對 ${E.ids.length-wrong.length} / ${E.ids.length}，用時 ${Math.ceil((EXAM_T-left())/60)} 分鐘</p>
+  <div class="big"><button class="go pri" id="rAgain">再考一次<small>重新抽 40 題</small></button><button class="go red" id="rWrong">練這次錯的<small>${wrong.length} 題</small></button></div></div>
+  <h2>錯題解析</h2>${wrong.length?`<div class="list">${wrong.map(id=>reviewItem(id,E.ans[id])).join('')}</div>`:'<div class="empty">全對，太強了。</div>'}`;
+  $('rAgain').onclick=newExam;
+  $('rWrong').onclick=()=>startPractice('模擬考錯題',wrong,'wrong');
+  bindReview();
+}
+function reviewItem(id,pick){
+  const q=BY[id];
+  return `<div class="item"><div class="h"><b>第 ${q.id} 題</b>${esc(CN[q.c].n)}</div>
+  <div class="qq">${stemText(q)}</div>${q.f?`<img src="${esc(q.f)}" alt="">`:''}
+  <div class="ans">${pick!=null?`你選 <span class="y">(${pick}) ${optLabel(q,pick-1)}</span><br>`:'<span class="y">未作答</span><br>'}正解 <span class="c">(${q.a}) ${optLabel(q,q.a-1)}</span></div>
+  <button class="btn sm" data-exp="${q.id}" style="margin-top:8px">看解析</button><div class="hide" id="ex${q.id}"></div></div>`;
+}
+function bindReview(){app.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{const id=+b.dataset.exp,box=$('ex'+id);
+  if(box.classList.contains('hide')){box.innerHTML=expHTML(BY[id]);box.classList.remove('hide');b.textContent='收起解析';box.querySelectorAll('[data-note]').forEach(c=>c.onclick=()=>showNote(c.dataset.note))}
+  else{box.classList.add('hide');b.textContent='看解析'}})}
+
+/* ---------- 錯題本 ---------- */
+function renderWrong(){
+  foot.classList.add('hide');
+  const w=S.wrong.filter(id=>BY[id]);
+  app.innerHTML=`<h1>錯題本</h1><p class="sub">答錯的題目會自動收進來；在這裡重練答對就會移出。</p>
+  ${w.length?`<div class="big"><button class="go red" id="wGo">重練全部錯題<small>${w.length} 題，打亂順序</small></button><button class="go" id="wClr">清空錯題本<small>全部移除</small></button></div>
+  <h2>題目列表</h2><div class="list">${w.slice().reverse().map(id=>reviewItem(id,null).replace('<span class="y">未作答</span><br>','')).join('')}</div>`
+  :'<div class="empty">目前沒有錯題。去刷題吧！</div>'}`;
+  if(w.length){$('wGo').onclick=()=>startPractice('錯題重練',shuffle(w),'wrong');
+  $('wClr').onclick=()=>{S.wrong=[];save();renderWrong()}}
+  bindReview();
+}
+
+/* ---------- 重點觀念 ---------- */
+function renderNotes(){
+  foot.classList.add('hide');
+  app.innerHTML=`<h1>重點觀念</h1><p class="sub">把最常搞混的規定整理成一頁。點題目解析裡的「相關觀念」也會跳到這裡。</p>
+  <div class="toc">${NOTES.map(n=>`<a href="#notes" data-j="${n.id}">${esc(n.t.replace(/（.*）|，.*|？.*/,''))}</a>`).join('')}</div>
+  <div class="notes">${NOTES.map(n=>`<section class="note" id="n-${n.id}"><h3>${esc(n.t)}</h3>${n.h}
+  <button class="btn sm" data-pr="${n.id}">刷相關題目（${QB.filter(q=>n.re.test(q.q+q.o.join(''))).length} 題）</button></section>`).join('')}</div>`;
+  app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();$('n-'+a.dataset.j).scrollIntoView({behavior:'smooth'})});
+  app.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const n=NB[b.dataset.pr];startPractice(n.t.replace(/（.*）|，.*|？.*/,''),shuffle(QB.filter(q=>n.re.test(q.q+q.o.join(''))).map(q=>q.id)))});
+}
+function showNote(nid){const n=NB[nid];dialog(n.t,`<div class="note" style="border:0;padding:0">${n.h}</div>`)}
+
+/* ---------- 共用 ---------- */
+const dlg=$('dlg');
+function dialog(t,h){$('dlgT').textContent=t;$('dlgB').innerHTML=h;if(!dlg.open)dlg.showModal()}
+function closeD(){dlg.close()}
+$('dlgX').onclick=closeD;
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+function toast(m){dialog(m,'')}
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){
+  view=(location.hash||'#home').slice(1);
+  if(!['home','practice','exam','wrong','notes'].includes(view))view='home';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  ({home:renderHome,practice:renderPractice,exam:renderExam,wrong:renderWrong,notes:renderNotes})[view]();
+  scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+$('logo').onclick=()=>go('home');
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('gridBtn').onclick=showGrid;
+document.addEventListener('keydown',e=>{
+  if(dlg.open||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(view==='practice'&&P){
+    if(['1','2','3'].includes(e.key)){answer(+e.key)}
+    else if(e.key==='ArrowRight'||e.key==='Enter'){if(e.key==='Enter'&&document.activeElement?.tagName==='BUTTON')return;move(1)}
+    else if(e.key==='ArrowLeft')move(-1);
+    else if(e.key==='e'||e.key==='E'){const b=$('expBtn');if(b)b.click()}
+  }else if(view==='exam'&&E&&!E.done){
+    if(['1','2','3'].includes(e.key)){const b=app.querySelector(`.opt[data-k="${e.key}"]`);if(b)b.click()}
+    else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);
+  }
+});
+route();
+}
+</script>
+</body>
+</html>
