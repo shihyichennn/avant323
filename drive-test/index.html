@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>汽車筆試刷題</title>
-<meta name="claude:search" content="汽車駕照筆試的刷題與模擬考工具，收錄新版汽車筆試題庫 1090 題。逐題作答後立即以綠色與紅色標出對錯，每題都有解析按鈕，另有分類練習、背題模式、40 題計時模擬考、錯題本、收藏、關鍵字搜尋與重點觀念整理（國道與快速公路差別、內外側車道、速限、安全距離、酒駕罰則、標線標誌）。介面像手機上的駕照考試 App，交通標誌藍為主色。">
+<meta name="claude:search" content="汽車駕照筆試的刷題與模擬考工具，收錄新版汽車筆試題庫 1090 題。逐題作答後立即以綠色與紅色標出對錯，每題都有解析按鈕，另有分類練習、背題模式、40 題計時模擬考、錯題本、收藏、關鍵字搜尋與重點觀念整理（國道與快速公路差別、內外側車道、速限、安全距離、酒駕罰則、標線標誌），作答紀錄會同步保存並可備份還原。介面像手機上的駕照考試 App，交通標誌藍為主色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -43,6 +43,9 @@ h2{font-size:21px;margin:28px 0 12px;font-weight:700}
 .go.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.go.pri small{color:#dbe6ff}
 .go.red{background:var(--red);color:#fff;border-color:var(--red)}.go.red small{color:#ffe0e3}
 .go:active{transform:scale(.98)}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 18px;font-size:14px;color:var(--mute)}
+.sync b{font-weight:600}.sync .ok{color:var(--ok)}.sync .bad{color:var(--red)}
+.bk{width:100%;min-height:140px;font:13px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit}
 .cats{display:grid;gap:8px}
 .cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
 .cat .t{font-weight:700}.cat .t i{font-style:normal;color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
@@ -301,9 +304,73 @@ const NB={};NOTES.forEach(n=>NB[n.id]=n);
 
 /* ---------- 儲存 ---------- */
 const KEY='drivetest-v1';
-let S={r:{},star:[],wrong:[],exams:[]};
+let S={r:{},star:[],wrong:[],exams:[],t:0,z:0};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* 雲端同步：存到你自己的帳號（data/users/<你的id>/progress，只有你看得到），localStorage 只是快取 */
+let cloud=null,sync='wait',pushT=0,writing=false,again=false,lastCloud='';
+const save=()=>{S.t=Date.now();saveLocal();if(cloud){clearTimeout(pushT);pushT=setTimeout(push,800)}};
+const uni=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+function merge(a,b){ // 合併兩份紀錄：作答次數取較大值，收藏/錯題取聯集；「清除紀錄」之前的舊資料不合併回來
+  if((a.t||0)<(b.t||0))[a,b]=[b,a];
+  const o={r:{...(a.r||{})},star:uni(a.star,b.star),wrong:uni(a.wrong,b.wrong),exams:(a.exams||[]).slice(),t:a.t||0,z:Math.max(a.z||0,b.z||0)};
+  if((b.t||0)>o.z){
+    for(const[id,x]of Object.entries(b.r||{})){const y=o.r[id];o.r[id]=y?[Math.max(y[0],x[0]),Math.max(y[1],x[1]),y[2]||x[2]]:x}
+    const k=new Set(o.exams.map(e=>e.d+'|'+e.s));(b.exams||[]).forEach(e=>{if(!k.has(e.d+'|'+e.s))o.exams.push(e)});
+  }else{o.wrong=(a.wrong||[]).slice()}
+  o.wrong=o.wrong.filter(id=>o.r[id]&&o.r[id][2]===2||(a.wrong||[]).includes(id));
+  return o}
+const body=()=>JSON.stringify({r:S.r,star:S.star,wrong:S.wrong,exams:S.exams,t:S.t,z:S.z});
+async function push(){
+  if(!cloud)return;if(writing){again=true;return}
+  const b=body();if(b===lastCloud)return;
+  writing=true;setSync('busy');
+  try{await cloud.set({t:S.t,s:b});lastCloud=b;setSync('ok')}
+  catch(e){if(e&&e.code==='unavailable'){again=true;await new Promise(r=>setTimeout(r,1500+Math.random()*1500))}else{setSync('bad');if(e&&e.code==='invalid_argument')cloud=null}}
+  finally{writing=false;if(again&&cloud){again=false;push()}}
+}
+function setSync(v){sync=v;const el=$('sync');if(el)el.innerHTML=syncHTML()}
+function syncHTML(){
+  const m={wait:'<b>連線中…</b> 正在讀取你帳號裡的紀錄',busy:'<b class="ok">☁ 儲存中…</b>',ok:'<b class="ok">☁ 已同步到你的帳號</b> 換裝置、重開也會在',
+    bad:'<b class="bad">⚠ 雲端同步失敗</b> 紀錄暫存在這個瀏覽器，記得用「備份紀錄」',local:'<b class="bad">⚠ 沒有連到帳號</b> 紀錄只存在這個瀏覽器，記得用「備份紀錄」'};
+  return m[sync]+' <button class="btn sm" id="bkBtn" type="button">備份 / 還原紀錄</button>'}
+function applyCloud(d){
+  let c=null;try{c=JSON.parse(d.s)}catch(e){}
+  if(!c)return;lastCloud=d.s;
+  const m=merge(S,c),mb=JSON.stringify(m);
+  if(mb!==JSON.stringify({r:S.r,star:S.star,wrong:S.wrong,exams:S.exams,t:S.t,z:S.z})){
+    const ch=JSON.stringify({r:m.r,star:m.star,wrong:m.wrong,exams:m.exams})!==JSON.stringify({r:S.r,star:S.star,wrong:S.wrong,exams:S.exams});
+    Object.assign(S,m);saveLocal();
+    if(ch)({home:renderHome,wrong:renderWrong})[view]?.();
+  }
+  if(body()!==lastCloud)push();else setSync('ok');
+}
+async function initCloud(){
+  let to=setTimeout(()=>{if(sync==='wait')setSync('local')},10000);
+  try{
+    const user=await claude.use('user'),db=await claude.use('db');
+    const uid=user&&await user.id();
+    if(!db||!uid){clearTimeout(to);setSync('local');return}
+    const ref=db.doc('data/users/'+uid+'/progress');
+    ref.onSnapshot(sn=>{
+      if(sn.metadata.hasPendingWrites)return;
+      if(sn.exists){const d=sn.data();if(d.s!==lastCloud||!cloud){cloud=ref;clearTimeout(to);applyCloud(d)}}
+      else if(!sn.metadata.fromCache&&!cloud){cloud=ref;clearTimeout(to);if(S.t)push();else setSync('ok')}
+    },e=>{clearTimeout(to);cloud=null;setSync('bad')});
+  }catch(e){clearTimeout(to);setSync('local')}
+}
+function backup(){
+  dialog('備份 / 還原紀錄',`<p>把下面這段文字複製起來存好（例如傳給自己），之後貼回來就能還原。還原會和目前紀錄<b>合併</b>，不會覆蓋掉。</p>
+  <textarea class="bk" id="bkOut" readonly></textarea>
+  <p><button class="btn pri" id="bkCopy" type="button">複製備份</button> <span id="bkMsg"></span></p>
+  <h3>還原</h3><textarea class="bk" id="bkIn" placeholder="把之前複製的備份貼在這裡"></textarea>
+  <p><button class="btn" id="bkGo" type="button">合併還原</button> <span id="bkMsg2"></span></p>`);
+  $('bkOut').value=body();
+  $('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(body());$('bkMsg').textContent='已複製 ✓'}catch(e){$('bkOut').select();$('bkMsg').textContent='請手動全選複製'}};
+  $('bkGo').onclick=()=>{let c=null;try{c=JSON.parse($('bkIn').value)}catch(e){}
+    if(!c||typeof c.r!=='object'){$('bkMsg2').textContent='格式不對，請貼上完整的備份文字';return}
+    c.t=Math.max(1,Math.min(c.t||1,S.t||1));c.z=0;const z=S.z;S.z=0;const m=merge(S,c);m.z=z;Object.assign(S,m);save();$('bkMsg2').textContent='已還原 ✓';({home:renderHome,wrong:renderWrong})[view]?.()};
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const app=$('app'),foot=$('foot');
@@ -424,6 +491,7 @@ function renderHome(){
   <div class="stats"><div class="stat"><b>${done}</b><small>已做過 / ${QB.length}</small></div>
   <div class="stat"><b>${acc}</b><small>累計正確率</small></div>
   <div class="stat"><b>${S.wrong.length}</b><small>錯題本</small></div></div>
+  <p class="sync" id="sync">${syncHTML()}</p>
   <div class="big">
   <button class="go pri" id="gNew">繼續刷新題<small>只出還沒做過的，打亂順序</small></button>
   <button class="go" id="gExam">模擬考 40 題<small>計時 30 分鐘、85 分及格${last?`｜上次 ${last.s} 分`:''}</small></button>
@@ -447,7 +515,7 @@ function renderHome(){
   $('gStar').onclick=()=>startPractice('收藏題',S.star.slice());
   $('gImg').onclick=()=>startPractice('圖片題',shuffle(QB.filter(q=>q.f).map(q=>q.id)));
   $('gAll').onclick=()=>startPractice('全部題目',QB.map(q=>q.id));
-  $('gReset').onclick=()=>{dialog('清除作答紀錄？',`<p>會清掉作答統計、錯題本與模擬考紀錄（收藏保留）。</p><button class="btn pri" id="dOk">確定清除</button>`);$('dOk').onclick=()=>{S.r={};S.wrong=[];S.exams=[];save();closeD();renderHome()}};
+  $('gReset').onclick=()=>{dialog('清除作答紀錄？',`<p>會清掉作答統計、錯題本與模擬考紀錄（收藏保留）。</p><button class="btn pri" id="dOk">確定清除</button>`);$('dOk').onclick=()=>{S.r={};S.wrong=[];S.exams=[];S.z=Date.now();save();closeD();renderHome()}};
   $('sForm').onsubmit=e=>{e.preventDefault();search($('sIn').value.trim())};
 }
 function chooseCat(c){
@@ -580,10 +648,11 @@ function route(){
   scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(e.target.id==='bkBtn')backup()});
 $('logo').onclick=()=>go('home');
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('gridBtn').onclick=showGrid;
 document.addEventListener('keydown',e=>{
-  if(dlg.open||e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(dlg.open||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;
   if(view==='practice'&&P){
     if(['1','2','3'].includes(e.key)){answer(+e.key)}
     else if(e.key==='ArrowRight'||e.key==='Enter'){if(e.key==='Enter'&&document.activeElement?.tagName==='BUTTON')return;move(1)}
@@ -595,6 +664,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 route();
+(function w(n){if(window.claude&&window.claude.use)initCloud();else if(n>0)setTimeout(()=>w(n-1),200);else setSync('local')})(25);
 }
 </script>
 </body>
