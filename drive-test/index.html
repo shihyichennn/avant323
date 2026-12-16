@@ -165,9 +165,12 @@ mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;bord
 
 <script src="questions.js"></script>
 <script src="explain.js"></script>
+<script src="img1.js"></script>
+<script src="img2.js"></script>
 <script>
 {
-const QB=window.QB||[], EXP=window.EXP||{};
+const QB=window.QB||[], EXP=window.EXP||{}, IMG=window.IMG||{};
+const src=q=>IMG[q.id]||q.f;
 const BY={};QB.forEach(q=>BY[q.id]=q);
 const CATS=[
 {c:'A1',n:'禁止不當行為',d:'酒駕、手機、危險駕駛',a:'架構一 正確觀念與態度'},
@@ -328,7 +331,7 @@ function qHead(q){
   return `<div class="qmeta"><span class="qno">第 ${q.id} 題</span><span class="tag">${esc(c.n)}</span>
   <button class="star ${S.star.includes(q.id)?'on':''}" id="starBtn" aria-label="收藏這題" title="收藏">★</button></div>`;
 }
-function figHTML(q){return q.f?`<div class="fig ${q.ff?'full':''}"><img src="${esc(q.f)}" alt="第 ${q.id} 題圖示"></div>`:''}
+function figHTML(q){return q.f?`<div class="fig ${q.ff?'full':''}"><img src="${src(q)}" alt="第 ${q.id} 題圖示"></div>`:''}
 function stemText(q){
   if(q.q) return esc(q.q);
   return q.ff?'':'下列圖示的意義是？';
@@ -528,7 +531,7 @@ function renderResult(){
 function reviewItem(id,pick){
   const q=BY[id];
   return `<div class="item"><div class="h"><b>第 ${q.id} 題</b>${esc(CN[q.c].n)}</div>
-  <div class="qq">${stemText(q)}</div>${q.f?`<img src="${esc(q.f)}" alt="">`:''}
+  <div class="qq">${stemText(q)}</div>${q.f?`<img src="${src(q)}" alt="">`:''}
   <div class="ans">${pick!=null?`你選 <span class="y">(${pick}) ${optLabel(q,pick-1)}</span><br>`:'<span class="y">未作答</span><br>'}正解 <span class="c">(${q.a}) ${optLabel(q,q.a-1)}</span></div>
   <button class="btn sm" data-exp="${q.id}" style="margin-top:8px">看解析</button><div class="hide" id="ex${q.id}"></div></div>`;
 }
