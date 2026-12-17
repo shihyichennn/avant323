@@ -152,6 +152,9 @@ th{background:var(--blue2);font-weight:700}
 :root[data-theme=dark] .toc a{color:#9cc0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .toc a{color:#9cc0ff}}
 mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .hide{display:none!important}
+.exh{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.exh .h{display:block}.exw{display:block;margin-top:4px;color:var(--blue);font-weight:700;font-size:15px}
+.exh .h b.okc{color:var(--ok)}.exh .h b.badc{color:var(--red)}.exw.old{color:var(--mute);font-weight:400}.exh:has(.old){cursor:default}
 .wc{display:inline-block;margin:0 8px;background:var(--redbg);color:var(--red);font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
 svg.dia{display:block;width:100%;height:auto;margin:10px 0;border-radius:14px}
 .cmp td:first-child{white-space:nowrap;font-weight:700;padding-right:4px}
@@ -495,6 +498,7 @@ const status=id=>(S.r[id]||[])[2]||0;
 /* ---------- 練習 session ---------- */
 let P=null; // {title, ids, i, ans:{id:choice}, mode:'practice'|'wrong', memo:false}
 let E=null; // exam
+let EV=null; // 正在看第幾場模擬考的錯題
 let view='home';
 
 function startPractice(title,ids,mode){
@@ -672,11 +676,14 @@ function updTimer(){const t=$('timer');if(!E||E.done){clearInterval(tick);return
  if(l<=0)submitExam()}
 function renderExam(){
   if(!E){foot.classList.add('hide');
-    const hist=S.exams.slice(-5).reverse();
+    if(EV!=null&&S.exams[EV]){renderExamReview(EV);return}EV=null;
+    const hist=S.exams.map((h,i)=>[h,i]).reverse();
     app.innerHTML=`<h1>模擬考</h1><p class="sub">${EXAM_N} 題、依各分類比例隨機抽題，限時 30 分鐘，每題 2.5 分，<b>85 分及格</b>（錯 6 題以內）。作答中不顯示對錯，交卷後逐題看解析。</p>
     <button class="go pri" id="eGo" style="width:100%">開始考試<small>準備好就按</small></button>
-    ${hist.length?`<h2>最近成績</h2><div class="list">${hist.map(h=>`<div class="item"><div class="h"><b class="${h.s>=85?'':''}">${h.s} 分</b>${h.s>=85?'及格':'不及格'}　${esc(h.d)}</div></div>`).join('')}</div>`:''}`;
-    $('eGo').onclick=newExam;return}
+    ${hist.length?`<h2>歷次成績（點一場看錯題）</h2><div class="list">${hist.map(([h,i])=>`<button class="item exh" data-ev="${i}" type="button"><span class="h"><b class="${h.s>=85?'okc':'badc'}">${h.s} 分</b>${h.s>=85?'及格':'不及格'}　第 ${i+1} 場　${esc(h.d)}</span>
+    <span class="exw${h.w?'':' old'}">${h.w?(h.w.length?`錯 ${h.w.length} 題　看錯題 →`:'全對 ✓'):'舊紀錄，當時沒有存到錯題'}</span></button>`).join('')}</div>`:''}`;
+    $('eGo').onclick=newExam;
+    app.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ev;if(!S.exams[i].w)return;EV=i;renderExam();scrollTo(0,0)});return}
   if(E.done){renderResult();return}
   const id=E.ids[E.i],q=BY[id],pick=E.ans[id];
   const n=E.ids.length,a=Object.keys(E.ans).length;
@@ -696,18 +703,30 @@ function submitExam(){
   if(!E||E.done)return;E.done=true;clearInterval(tick);
   let r=0;E.ids.forEach(id=>{const ok=E.ans[id]===BY[id].a;if(ok)r++;if(E.ans[id]!=null)record(id,ok)});
   E.score=r*2.5;const d=new Date();
-  S.exams.push({s:E.score,d:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`});save();
+  S.exams.push({w:E.ids.filter(id=>E.ans[id]!==BY[id].a).map(id=>[id,E.ans[id]||0]),n:E.ids.length,s:E.score,d:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`});save();
   renderResult();scrollTo(0,0);
+}
+function renderExamReview(i){
+  foot.classList.add('hide');
+  const h=S.exams[i],w=h.w||[],ids=w.map(x=>x[0]).filter(id=>BY[id]);
+  app.innerHTML=`<p><button class="btn sm" id="evBack" type="button">← 回歷次成績</button></p>
+  <h1>第 ${i+1} 場模擬考：${h.s} 分</h1><p class="sub">${esc(h.d)}　${h.s>=85?'及格':'不及格'}　錯 ${ids.length} 題（沒作答的也算錯）</p>
+  ${ids.length?`<div class="big"><button class="go red" id="evGo">重練這場的錯題<small>${ids.length} 題</small></button></div>
+  <h2>這場的錯題</h2><div class="list">${w.filter(x=>BY[x[0]]).map(([id,pk])=>reviewItem(id,pk||null)).join('')}</div>`:'<div class="empty">這場全對！</div>'}`;
+  $('evBack').onclick=()=>{EV=null;renderExam();scrollTo(0,0)};
+  if(ids.length)$('evGo').onclick=()=>startPractice(`第 ${i+1} 場模擬考錯題`,ids,'wrong');
+  bindReview();
 }
 function renderResult(){
   foot.classList.add('hide');
   const wrong=E.ids.filter(id=>E.ans[id]!==BY[id].a);
   const pass=E.score>=85;
   app.innerHTML=`<div class="score"><div class="num ${pass?'pass':'fail'}">${E.score}</div><p><b>${pass?'及格！':'還差一點'}</b>　答對 ${E.ids.length-wrong.length} / ${E.ids.length}，用時 ${Math.ceil((EXAM_T-left())/60)} 分鐘</p>
-  <div class="big"><button class="go pri" id="rAgain">再考一次<small>重新抽 40 題</small></button><button class="go red" id="rWrong">練這次錯的<small>${wrong.length} 題</small></button></div></div>
+  <div class="big"><button class="go pri" id="rAgain">再考一次<small>重新抽 40 題</small></button><button class="go red" id="rWrong">練這次錯的<small>${wrong.length} 題</small></button><button class="go" id="rHist">歷次成績與錯題<small>每一場的錯題都存著</small></button></div></div>
   <h2>錯題解析</h2>${wrong.length?`<div class="list">${wrong.map(id=>reviewItem(id,E.ans[id])).join('')}</div>`:'<div class="empty">全對，太強了。</div>'}`;
   $('rAgain').onclick=newExam;
   $('rWrong').onclick=()=>startPractice('模擬考錯題',wrong,'wrong');
+  $('rHist').onclick=()=>{E=null;EV=null;renderExam();scrollTo(0,0)};
   bindReview();
 }
 function reviewItem(id,pick){
