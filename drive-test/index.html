@@ -154,7 +154,7 @@ mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;bord
 .hide{display:none!important}
 .exh{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .exh .h{display:block}.exw{display:block;margin-top:4px;color:var(--blue);font-weight:700;font-size:15px}
-.exh .h b.okc{color:var(--ok)}.exh .h b.badc{color:var(--red)}.exw.old{color:var(--mute);font-weight:400}.exh:has(.old){cursor:default}
+.exh .h b.okc{color:var(--ok)}.exh .h b.badc{color:var(--red)}.exw.old{color:var(--mute);font-weight:400}
 .wc{display:inline-block;margin:0 8px;background:var(--redbg);color:var(--red);font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
 svg.dia{display:block;width:100%;height:auto;margin:10px 0;border-radius:14px}
 .cmp td:first-child{white-space:nowrap;font-weight:700;padding-right:4px}
@@ -681,9 +681,9 @@ function renderExam(){
     app.innerHTML=`<h1>模擬考</h1><p class="sub">${EXAM_N} 題、依各分類比例隨機抽題，限時 30 分鐘，每題 2.5 分，<b>85 分及格</b>（錯 6 題以內）。作答中不顯示對錯，交卷後逐題看解析。</p>
     <button class="go pri" id="eGo" style="width:100%">開始考試<small>準備好就按</small></button>
     ${hist.length?`<h2>歷次成績（點一場看錯題）</h2><div class="list">${hist.map(([h,i])=>`<button class="item exh" data-ev="${i}" type="button"><span class="h"><b class="${h.s>=85?'okc':'badc'}">${h.s} 分</b>${h.s>=85?'及格':'不及格'}　第 ${i+1} 場　${esc(h.d)}</span>
-    <span class="exw${h.w?'':' old'}">${h.w?(h.w.length?`錯 ${h.w.length} 題　看錯題 →`:'全對 ✓'):'舊紀錄，當時沒有存到錯題'}</span></button>`).join('')}</div>`:''}`;
+    <span class="exw${h.w?'':' old'}">${h.w?(h.w.length?`錯 ${h.w.length} 題　看錯題 →`:'全對 ✓'):'更新前考的，沒有存到錯題（點我看說明）'}</span></button>`).join('')}</div>`:''}`;
     $('eGo').onclick=newExam;
-    app.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ev;if(!S.exams[i].w)return;EV=i;renderExam();scrollTo(0,0)});return}
+    app.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ev;if(!S.exams[i].w){dialog('這場沒有存到錯題',`<p>這一場是在「保存每場錯題」功能加入<b>之前</b>考的，當時只記下分數，沒有記下是哪幾題錯，所以沒辦法打開。</p><p>不過那場答錯的題目，當時已經自動收進<b>錯題本</b>，可以去錯題本練。從現在開始考的每一場都點得開。</p><button class="btn pri" id="dOk" type="button">去錯題本</button>`);$('dOk').onclick=()=>{closeD();go('wrong')};return}EV=i;renderExam();scrollTo(0,0)});return}
   if(E.done){renderResult();return}
   const id=E.ids[E.i],q=BY[id],pick=E.ans[id];
   const n=E.ids.length,a=Object.keys(E.ans).length;
