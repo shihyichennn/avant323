@@ -71,6 +71,9 @@ h2{font-size:21px;margin:28px 0 12px;font-weight:700}
 .qno{font-weight:900;color:var(--mute);font-size:14px}
 .star{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;padding:8px;color:var(--mute)}
 .star.on{color:var(--yel)}
+.wbk{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;font-size:13px;padding:0 12px;min-height:36px;white-space:nowrap}
+.wbk.on{background:var(--redbg);border-color:var(--red);color:var(--red);font-weight:700}
+.wbk+.star{margin-left:4px}
 .qtext{font-size:clamp(18px,2.6vw,20px);font-weight:500;margin:4px 0 14px;line-height:1.65}
 .fig{display:flex;justify-content:center;background:#fff;border-radius:14px;padding:10px;margin:0 0 14px;border:1px solid var(--line)}
 .fig img{max-height:180px;object-fit:contain}
@@ -149,6 +152,7 @@ th{background:var(--blue2);font-weight:700}
 :root[data-theme=dark] .toc a{color:#9cc0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .toc a{color:#9cc0ff}}
 mark{background:color-mix(in srgb,var(--yel) 55%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .hide{display:none!important}
+.wc{display:inline-block;margin:0 8px;background:var(--redbg);color:var(--red);font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
 svg.dia{display:block;width:100%;height:auto;margin:10px 0;border-radius:14px}
 .cmp td:first-child{white-space:nowrap;font-weight:700;padding-right:4px}
 .cap{font-size:14px;color:var(--mute);margin:-4px 0 10px}
@@ -426,7 +430,6 @@ function merge(a,b){ // 合併兩份紀錄：作答次數取較大值，收藏/�
     for(const[id,x]of Object.entries(b.r||{})){const y=o.r[id];o.r[id]=y?[Math.max(y[0],x[0]),Math.max(y[1],x[1]),y[2]||x[2]]:x}
     const k=new Set(o.exams.map(e=>e.d+'|'+e.s));(b.exams||[]).forEach(e=>{if(!k.has(e.d+'|'+e.s))o.exams.push(e)});
   }else{o.wrong=(a.wrong||[]).slice()}
-  o.wrong=o.wrong.filter(id=>o.r[id]&&o.r[id][2]===2||(a.wrong||[]).includes(id));
   return o}
 const pk=x=>JSON.stringify({r:x.r,star:x.star,wrong:x.wrong,exams:x.exams,t:x.t,z:x.z,mk:x.mk||{}});
 const body=()=>pk(S);
@@ -506,7 +509,7 @@ function related(q){
 function qHead(q){
   const c=CN[q.c];
   return `<div class="qmeta"><span class="qno">第 ${q.id} 題</span><span class="tag">${esc(c.n)}</span>
-  <button class="star ${S.star.includes(q.id)?'on':''}" id="starBtn" aria-label="收藏這題" title="收藏">★</button></div>`;
+  <button class="wbk ${S.wrong.includes(q.id)?'on':''}" id="wBtn" type="button">${S.wrong.includes(q.id)?'已在錯題本 ✓':'＋錯題本'}</button><button class="star ${S.star.includes(q.id)?'on':''}" id="starBtn" aria-label="收藏這題" title="收藏">★</button></div>`;
 }
 function figHTML(q){return q.f?`<div class="fig ${q.ff?'full':''}"><img src="${src(q)}" alt="第 ${q.id} 題圖示"></div>`:''}
 function stemText(q){
@@ -542,11 +545,12 @@ function renderPractice(){
   <div class="prog"><i style="width:${(P.i+1)/n*100}%"></i></div>
   <div class="qcard">${qHead(q)}<div class="qtext">${stemText(q)}</div>${figHTML(q)}
   <div class="opts">${opts}</div>${verdict}${(done&&P.open[id])?expHTML(q):''}</div>
-  <p class="kbd">第 ${P.i+1} / ${n} 題　本輪答對 ${right} / ${answered}${P.mode==='wrong'?'　（錯題本：答對會自動移出）':''}　鍵盤：1 2 3 作答、← → 換題、E 解析</p>`;
+  <p class="kbd">第 ${P.i+1} / ${n} 題　本輪答對 ${right} / ${answered}${P.mode==='wrong'?'　（錯題本：答對也會保留，要移出請按右上「已在錯題本」）':''}　鍵盤：1 2 3 作答、← → 換題、E 解析</p>`;
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   const eb=$('expBtn');if(eb)eb.onclick=()=>{P.open[id]=!P.open[id];renderPractice();if(P.open[id])$('expBox')?.scrollIntoView({behavior:'smooth',block:'nearest'})};
   $('memo').onchange=e=>{P.memo=e.target.checked;renderPractice()};
   $('starBtn').onclick=()=>toggleStar(id);
+  $('wBtn').onclick=()=>toggleWrong(id);
   app.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>showNote(b.dataset.note));
   foot.classList.remove('hide');
   $('prev').disabled=P.i===0;$('next').textContent=P.i===n-1?'完成 ✓':'下一題 →';
@@ -555,10 +559,10 @@ function answer(k){
   const id=P.ids[P.i],q=BY[id];
   if(P.ans[id]!=null)return;
   P.ans[id]=k;const ok=k===q.a;record(id,ok);
-  if(ok&&P.mode==='wrong'){S.wrong=S.wrong.filter(x=>x!==id);save()}
   if(!ok)P.open[id]=true; // 答錯自動展開解析
   renderPractice();
 }
+function toggleWrong(id){const on=S.wrong.includes(id);S.wrong=on?S.wrong.filter(x=>x!==id):[...S.wrong,id];save();const b=$('wBtn');if(b){b.classList.toggle('on',!on);b.textContent=on?'＋錯題本':'已在錯題本 ✓'}}
 function toggleStar(id){S.star.includes(id)?S.star=S.star.filter(x=>x!==id):S.star.push(id);save();const b=$('starBtn');if(b)b.classList.toggle('on')}
 function move(d){
   if(view==='practice'&&P){
@@ -605,7 +609,7 @@ function renderHome(){
   <div class="big">
   <button class="go pri" id="gNew">繼續刷新題<small>只出還沒做過的，打亂順序</small></button>
   <button class="go" id="gExam">模擬考 40 題<small>計時 30 分鐘、85 分及格${last?`｜上次 ${last.s} 分`:''}</small></button>
-  <button class="go red" id="gWrong">錯題重練<small>${S.wrong.length} 題，答對就移出</small></button>
+  <button class="go red" id="gWrong">錯題重練<small>${S.wrong.length} 題，答對也會保留</small></button>
   <button class="go" id="gNotes">重點觀念<small>國道 vs 快速公路、內外車道、速限…</small></button>
   </div>
   <h2>搜尋題目</h2>
@@ -720,13 +724,19 @@ function bindReview(){app.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()
 /* ---------- 錯題本 ---------- */
 function renderWrong(){
   foot.classList.add('hide');
-  const w=S.wrong.filter(id=>BY[id]);
-  app.innerHTML=`<h1>錯題本</h1><p class="sub">答錯的題目會自動收進來；在這裡重練答對就會移出。</p>
-  ${w.length?`<div class="big"><button class="go red" id="wGo">重練全部錯題<small>${w.length} 題，打亂順序</small></button><button class="go" id="wClr">清空錯題本<small>全部移除</small></button></div>
-  <h2>題目列表</h2><div class="list">${w.slice().reverse().map(id=>reviewItem(id,null).replace('<span class="y">未作答</span><br>','')).join('')}</div>`
-  :'<div class="empty">目前沒有錯題。去刷題吧！</div>'}`;
+  const cnt=id=>(S.r[id]||[0,0])[1];
+  const w=S.wrong.filter(id=>BY[id]),hot=w.slice().sort((a,b)=>cnt(b)-cnt(a)||b-a);
+  const lost=QB.filter(q=>cnt(q.id)>0&&!S.wrong.includes(q.id)).map(q=>q.id);
+  const back=lost.length?`<div class="big"><button class="go" id="wBack">找回以前錯過的 ${lost.length} 題<small>之前答對後被自動移出的題目，全部放回錯題本</small></button></div>`:'';
+  app.innerHTML=`<h1>錯題本</h1><p class="sub">答錯的題目會自動收進來，<b>重練答對也會一直保留</b>。真的熟了，再到題目右上角按「已在錯題本」移出。</p>
+  ${w.length?`<div class="big"><button class="go red" id="wGo">重練全部錯題<small>${w.length} 題，打亂順序</small></button><button class="go" id="wHot">先練最常錯的<small>依錯誤次數排序，錯最多的先出</small></button></div>
+  <h2>題目列表（錯最多次的在前面）</h2><div class="list">${hot.map(id=>reviewItem(id,null).replace('<span class="y">未作答</span><br>','').replace(/<b>第 (\d+) 題<\/b>/,`<b>第 $1 題</b><span class="wc">錯 ${cnt(id)} 次</span>`)).join('')}</div>
+  <p><button class="btn sm" id="wClr" type="button">清空錯題本</button></p>`
+  :'<div class="empty">目前沒有錯題。去刷題吧！</div>'}${back}`;
+  if(lost.length)$('wBack').onclick=()=>{S.wrong=[...S.wrong,...lost];save();renderWrong()};
   if(w.length){$('wGo').onclick=()=>startPractice('錯題重練',shuffle(w),'wrong');
-  $('wClr').onclick=()=>{S.wrong=[];save();renderWrong()}}
+  $('wHot').onclick=()=>startPractice('最常錯的題目',hot,'wrong');
+  $('wClr').onclick=()=>{dialog('清空錯題本？',`<p>會把錯題本裡的 ${w.length} 題全部移除（作答次數還是會保留）。確定嗎？</p><button class="btn pri" id="dOk" type="button">確定清空</button>`);$('dOk').onclick=()=>{S.wrong=[];save();closeD();renderWrong()}}}
   bindReview();
 }
 
